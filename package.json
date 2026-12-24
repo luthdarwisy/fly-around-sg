@@ -11,6 +11,7 @@
     "mirror": "node scripts/mirror-assets.mjs",
     "verify:assets": "node scripts/mirror-assets.mjs --verify",
     "audit:geometry": "node scripts/audit-buildings.mjs",
+    "audit:prepublish": "node scripts/prepublish-audit.mjs",
     "qa:smoke": "node scripts/qa-baseline.mjs"
   },
   "dependencies": {

@@ -633,16 +633,151 @@
   grid-column: 1 / -1;
 }
 
-/* ---- Mobile Responsive Adjustments ---- */
+/* ---- Audio Popover & Focus Accessibility ---- */
+.sg-audio-anchor {
+  position: relative;
+}
+
+.sg-audio-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 232px;
+  max-width: calc(100vw - 28px);
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(13, 21, 26, 0.92);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 16px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 12;
+}
+
+.sg-audio-pop[hidden] {
+  display: none;
+}
+
+.sg-audio-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.sg-audio-vol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 10px 6px;
+  font-size: 12px;
+  color: rgba(226, 237, 243, 0.85);
+}
+
+.sg-audio-vol input[type='range'] {
+  flex: 1;
+  accent-color: #38e8ff;
+  cursor: pointer;
+}
+
+.sg-pill-btn:focus-visible,
+.sg-weather-opt:focus-visible,
+.sg-filter-chip:focus-visible,
+.sg-act-btn:focus-visible,
+.sg-minimap-btn:focus-visible,
+.sg-wp-clear:focus-visible {
+  outline: 2px solid #38e8ff;
+  outline-offset: 2px;
+}
+
+.sg-search-input:focus-visible,
+.sg-fullmap-search:focus-visible {
+  outline: 2px solid rgba(56, 232, 255, 0.85);
+  outline-offset: 2px;
+}
+
+/* ---- Tablet Responsive Adjustments ---- */
+@media (max-width: 1024px) {
+  .sg-plate-wrap {
+    max-width: min(420px, calc(100vw - 28px));
+  }
+
+  .sg-weather-pop,
+  .sg-audio-pop {
+    max-width: calc(100vw - 28px);
+  }
+}
+
+/* ---- Phone Responsive Adjustments (clear of native bottom-right mobile pad) ---- */
 @media (max-width: 720px) {
+  .sg-plate-wrap {
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    max-width: calc(100vw - 20px);
+    gap: 6px;
+  }
+
+  .sg-plate {
+    padding: 8px 11px;
+    border-radius: 14px;
+  }
+
+  .sg-plate-name {
+    font-size: 13.5px;
+  }
+
+  .sg-plate-note {
+    font-size: 11.5px;
+    -webkit-line-clamp: 1;
+  }
+
+  .sg-plate-actions {
+    gap: 5px;
+  }
+
+  .sg-pill-btn {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .sg-pill-btn kbd {
+    display: none;
+  }
+
+  .sg-minimap-wrap {
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
   .sg-minimap-btn {
-    width: 132px;
-    height: 132px;
+    width: 118px;
+    height: 118px;
     border-radius: 16px;
   }
 
-  .sg-plate-wrap {
-    max-width: calc(100vw - 24px);
+  .sg-minimap-badge {
+    font-size: 9.5px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+  }
+
+  .sg-minimap-badge span {
+    white-space: nowrap;
+    padding: 2px 5px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on focused map/search inputs */
+  .sg-search-input,
+  .sg-fullmap-search {
+    font-size: 16px;
+  }
+
+  .sg-fullmap-search {
+    width: 100%;
   }
 
   .sg-search-row {

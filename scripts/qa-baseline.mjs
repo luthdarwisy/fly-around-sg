@@ -475,8 +475,131 @@ async function main() {
       isSwiftShader
     );
 
-    // 7. Preservation check: Fly toggle (F)
-    await page.evaluate(() => window.__sg?.shot(null));
+    // 7. Batch 6 & 7 checks: Parallax Glass, Soundscape, Bukit Batok / Little Guilin & HDB Grounding
+    const visualsCheck = await page.evaluate(() => ({
+      parallaxPatched: window.__sgVisuals?.parallaxPatched() ?? false,
+      parallaxStrength: window.__sgVisuals?.parallaxStrength() ?? 0,
+      packs: window.__sgLandmarks?.packs() ?? [],
+      landmarkAudit: window.__sgLandmarks?.audit() ?? [],
+    }));
+    if (!visualsCheck.parallaxPatched || visualsCheck.parallaxStrength <= 0) {
+      throw new Error(`Batch 6 parallax glass shader not patched: ${JSON.stringify(visualsCheck)}`);
+    }
+    if (!visualsCheck.packs.includes('bukit-batok')) {
+      throw new Error(`Batch 7 bukit-batok landmark pack missing: ${JSON.stringify(visualsCheck)}`);
+    }
+    for (const a of visualsCheck.landmarkAudit) {
+      if (a.floatingCount > 0 || a.sunkenCount > 0) {
+        throw new Error(`Landmark grounding violation in ${a.packId}: ${JSON.stringify(a)}`);
+      }
+    }
+    console.log(
+      `Batch 6/7 visuals & landmarks verified: parallax=${visualsCheck.parallaxPatched} (${visualsCheck.parallaxStrength}), packs=[${visualsCheck.packs.join(', ')}], 0 grounding violations.`
+    );
+
+    // CBD / Marina Bay daytime glass close-up (within loaded tiles 0_0 & 1_0) to verify Parallax Interior-Mapping Glass
+    await renderShot(
+      page,
+      'batch6-parallax-cbd',
+      { pos: [60, 42, 165], look: [440, 88, 160], tod: 14.5 },
+      isSwiftShader
+    );
+
+    // Soundscape pill & API check
+    await page.locator('[data-testid="audio-toggle"]').click();
+    await page.waitForFunction(
+      () => {
+        const pop = document.querySelector('[data-testid="audio-popover"]');
+        return Boolean(pop && !pop.hidden);
+      },
+      undefined,
+      { timeout: 10_000 }
+    );
+    await page.evaluate(async () => {
+      await window.__sgAudio?.setEnabled(true);
+      window.__sgAudio?.setVolume(0.6);
+    });
+    const audioState = await page.evaluate(() => window.__sgAudio?.get());
+    if (!audioState?.enabled || Math.abs((audioState?.volume ?? 0) - 0.6) > 0.02) {
+      throw new Error(`Batch 7 soundscape toggle failed: ${JSON.stringify(audioState)}`);
+    }
+    await page.evaluate(async () => {
+      await window.__sgAudio?.setEnabled(false);
+    });
+    await page.keyboard.press('Escape');
+    console.log(`Batch 7 soundscape verified: toggleable, volume=${audioState.volume}, Escape closes popover.`);
+
+    // Little Guilin (Bukit Batok Town Park) + Heartland HDB Depth grounding shot
+    await page.evaluate(() => {
+      window.__sgNav?.clearWaypoint();
+      window.__sg?.game?.cam?.position.set(-11442, 58, -7826);
+    });
+    // Allow tile -23_-16 HDB JSON to load locally and rebuild grounded HDB depth instances
+    await page.waitForFunction(
+      () => (window.__sgVisuals?.hdbAudit()?.blocksActive ?? 0) > 0,
+      undefined,
+      { timeout: 20_000 }
+    );
+    const hdbAudit = await page.evaluate(() => window.__sgVisuals?.hdbAudit());
+    if (!hdbAudit || hdbAudit.floatingCount > 0 || hdbAudit.sunkenCount > 0) {
+      throw new Error(`Batch 6 HDB grounding audit failed: ${JSON.stringify(hdbAudit)}`);
+    }
+    console.log(
+      `Batch 6 HDB Depth verified in Bukit Batok: blocks=${hdbAudit.blocksActive}, pillars=${hdbAudit.pillars}, lobbies=${hdbAudit.lobbies}, plates=${hdbAudit.plates}, tanks=${hdbAudit.tanks}, 0 floating/sunken.`
+    );
+    // Let landmark rAF tick once at Little Guilin position so root.visible=true before snapshot
+    await page.waitForTimeout(120);
+    await renderShot(
+      page,
+      'batch7-little-guilin',
+      { pos: [-11442, 58, -7826], look: [-11260, 46, -7875], tod: 16.5 },
+      isSwiftShader
+    );
+
+    // 8. Multi-Device UI Audit (Skill 2 Rule 7): Phone (390x844), Tablet (768x1024), Desktop (1920x1080)
+    await page.evaluate(() => {
+      window.__sg?.shot({ pos: [-219, 4, -2], look: [520, 90, 150], tod: 17.2 });
+    });
+    for (const vp of [
+      { name: 'phone', width: 390, height: 844 },
+      { name: 'tablet', width: 768, height: 1024 },
+      { name: 'desktop', width: 1920, height: 1080 },
+    ]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.waitForTimeout(250);
+      const layout = await page.evaluate(() => {
+        const docW = document.documentElement.scrollWidth;
+        const winW = window.innerWidth;
+        const winH = window.innerHeight;
+        const plate = document.querySelector('.sg-plate-wrap')?.getBoundingClientRect();
+        const mini = document.querySelector('.sg-minimap-wrap')?.getBoundingClientRect();
+        const overlap =
+          plate && mini
+            ? !(
+                plate.right < mini.left ||
+                plate.left > mini.right ||
+                plate.bottom < mini.top ||
+                plate.top > mini.bottom
+              )
+            : false;
+        const plateClipped = plate ? plate.right > winW + 2 || plate.left < -2 : false;
+        const miniClipped = mini ? mini.right > winW + 2 || mini.bottom > winH + 2 : false;
+        return { docW, winW, overlap, plateClipped, miniClipped };
+      });
+      if (layout.docW > layout.winW + 1 || layout.overlap || layout.plateClipped || layout.miniClipped) {
+        throw new Error(`Multi-device HUD check failed on ${vp.name}: ${JSON.stringify(layout)}`);
+      }
+      await page.screenshot({ path: path.join(OUT_DIR, `batch7-ui-${vp.name}.png`), timeout: 60_000 });
+      console.log(`Multi-device HUD verified (${vp.name} ${vp.width}x${vp.height}): 0 overflow, 0 overlap.`);
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // 9. Preservation check: Fly toggle (F) on solid Marina Bay Promenade land
+    await page.evaluate(() => {
+      window.__sg?.shot(null);
+      window.__sg?.teleport(248, 118);
+      window.__sg?.game?.frame(0.016);
+    });
     await page.keyboard.press('KeyF');
     await page.evaluate(() => window.__sg?.game?.frame(0.016));
     const flyOn = await page.evaluate(() => Boolean(window.__sg?.pos()?.flying));
@@ -502,7 +625,7 @@ async function main() {
       throw new Error(`Uncaught page errors:\n  ${pageErrors.join('\n  ')}`);
     }
 
-    console.log('\nBatch 2 Playwright QA PASSED with 0 external requests and 0 errors.');
+    console.log('\nBatch 6 & 7 Playwright QA PASSED with 0 external requests, 0 grounding issues, and 0 errors.');
   } finally {
     await browser?.close();
     server.kill('SIGTERM');

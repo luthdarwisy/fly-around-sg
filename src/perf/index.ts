@@ -26,8 +26,12 @@ const QUALITY_OPTIONS: Array<{ id: QualityTier; label: string; desc: string }> =
   { id: 'lite', label: 'Lite', desc: 'Safe mode for older devices (?lite=1)' },
 ];
 
-export function mountPerfSuite(sg: SgDebugApi, crowd: PedestrianController): void {
-  const quality = createQualityController(sg, crowd);
+export function mountPerfSuite(
+  sg: SgDebugApi,
+  crowd: PedestrianController,
+  onTierChange?: (tier: QualityTier) => void
+): void {
+  const quality = createQualityController(sg, crowd, onTierChange);
   const walkFeel = installWalkFeel(sg);
 
   const isClean = new URLSearchParams(location.search).has('clean');

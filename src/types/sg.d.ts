@@ -121,6 +121,7 @@ export interface SgGameInstance {
     fromLatLon: (lat: number, lon: number) => [number, number];
     toLatLon: (x: number, z: number) => [number, number];
     tiles: Map<string, SgTileRecord>;
+    have?: Set<string>;
     traffic?: {
       all: SgTrafficLane[];
     };
@@ -184,6 +185,7 @@ export interface SgDebugApi {
 declare global {
   interface Window {
     __sg?: SgDebugApi;
+    webkitAudioContext?: typeof AudioContext;
   }
 }
 

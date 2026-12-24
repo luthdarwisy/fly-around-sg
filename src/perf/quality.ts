@@ -1,3 +1,4 @@
+import { readUserPrefs, writeUserPrefs } from '../lib/prefs';
 import type { PedestrianController } from '../life/pedestrians';
 import type { SgDebugApi } from '../types/sg';
 
@@ -10,8 +11,6 @@ export interface QualitySnapshot {
   pedestrianCap: number;
 }
 
-const STORAGE_KEY = 'sg-quality-tier';
-
 export interface QualityController {
   getState: () => QualitySnapshot;
   setTier: (tier: QualityTier) => void;
@@ -21,26 +20,15 @@ export interface QualityController {
 
 export function createQualityController(
   sg: SgDebugApi,
-  crowd: PedestrianController
+  crowd: PedestrianController,
+  onTierChange?: (tier: QualityTier) => void
 ): QualityController {
   const g = sg.game;
   const params = new URLSearchParams(location.search);
   const urlFixedDpr = params.has('dpr');
   const isLiteParam = params.get('lite') === '1' || params.has('lite');
 
-  let currentTier: QualityTier = 'auto';
-  if (isLiteParam) {
-    currentTier = 'lite';
-  } else {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY) as QualityTier | null;
-      if (saved === 'auto' || saved === 'high' || saved === 'balanced' || saved === 'lite') {
-        currentTier = saved;
-      }
-    } catch {
-      // Ignore storage errors in private mode
-    }
-  }
+  let currentTier: QualityTier = isLiteParam ? 'lite' : readUserPrefs().quality;
 
   let dprLockedSharp = false;
   let currentPedCap = 180;
@@ -66,13 +54,10 @@ export function createQualityController(
   const applyTier = (tier: QualityTier, persist = true) => {
     currentTier = tier;
     dprLockedSharp = false;
+    onTierChange?.(tier);
 
     if (persist && !isLiteParam) {
-      try {
-        localStorage.setItem(STORAGE_KEY, tier);
-      } catch {
-        // Ignore storage errors
-      }
+      writeUserPrefs({ quality: tier });
     }
 
     if (tier === 'high') {

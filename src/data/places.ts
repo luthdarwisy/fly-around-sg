@@ -145,6 +145,47 @@ export async function loadIslandCatalog(sg: SgDebugApi): Promise<IslandCatalog> 
     });
   }
 
+  // Register curated native TS landmark packs (Batch 7: Bukit Batok / Little Guilin)
+  const curatedLandmarks: Array<{
+    id: string;
+    name: string;
+    x: number;
+    z: number;
+    kind: PlaceKind;
+    blurb: string;
+  }> = [
+    {
+      id: 'pack-little-guilin',
+      name: 'Little Guilin (Bukit Batok Town Park)',
+      x: -11412,
+      z: -7842,
+      kind: 'landmark',
+      blurb: 'Dramatic granite quarry cliffs, emerald lake & octagonal viewing pavilions in Bukit Batok',
+    },
+    {
+      id: 'pack-bukit-batok-nature-park',
+      name: 'Bukit Batok Nature Park',
+      x: -10239,
+      z: -7066,
+      kind: 'peak',
+      blurb: 'Secondary rainforest hill & quarry lookout pool in Bukit Batok',
+    },
+  ];
+  for (const lm of curatedLandmarks) {
+    const lower = lm.name.toLowerCase();
+    if (seenNames.has(lower)) continue;
+    seenNames.add(lower);
+    places.push({
+      id: lm.id,
+      name: lm.name,
+      x: lm.x,
+      z: lm.z,
+      kind: lm.kind,
+      blurb: lm.blurb,
+      searchKey: `${lower} ${KIND_LABEL[lm.kind].toLowerCase()} bukit batok heartland`,
+    });
+  }
+
   places.sort((a, b) => a.name.localeCompare(b.name));
   return { bounds, places };
 }
