@@ -1,3 +1,5 @@
+import type * as THREE from 'three';
+
 export interface SgShotConfig {
   pos: [number, number, number];
   look: [number, number, number];
@@ -31,17 +33,67 @@ export interface SgStats {
   geometries: number;
 }
 
+export interface SgLandmarkMeta {
+  id: string;
+  name: string;
+  x: number;
+  z: number;
+  r?: number;
+  blurb?: string;
+}
+
 export interface SgAreaSummary {
   id: string;
   name: string;
   routes?: unknown[];
   shots?: unknown[];
-  landmarks?: unknown[];
+  landmarks?: SgLandmarkMeta[];
+}
+
+export interface SgGameInstance {
+  scene: THREE.Scene;
+  cam: THREE.PerspectiveCamera;
+  r: THREE.WebGLRenderer;
+  canvas: HTMLCanvasElement;
+  going: boolean;
+  fly: {
+    on: boolean;
+    pos: THREE.Vector3;
+    yaw: number;
+    pitch: number;
+    speed: number;
+  };
+  player: {
+    pos: THREE.Vector3;
+    yaw: number;
+    pitch: number;
+    heading: number;
+    speed: number;
+  };
+  region: {
+    height: (x: number, z: number) => number;
+    fromLatLon: (lat: number, lon: number) => [number, number];
+    toLatLon: (x: number, z: number) => [number, number];
+    idle: boolean;
+  };
+  env: {
+    hour: number;
+    live: boolean;
+    night: number;
+    forge?: {
+      sift: () => void;
+      pump: () => void;
+      busy: () => boolean;
+      fence: unknown;
+      many: number;
+    };
+  };
+  frame: (dt: number) => void;
 }
 
 export interface SgDebugApi {
-  game: unknown;
-  three: () => Promise<typeof import('three')>;
+  game: SgGameInstance;
+  three: () => Promise<typeof THREE>;
   ready: () => boolean;
   able: () => boolean;
   areas: () => SgAreaSummary[];

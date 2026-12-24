@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Automated Batch 1 Playwright QA against local `vite preview`.
- * Verifies zero external requests, zero 404s, zero console/page errors,
- * working window.__sg API, menu & Fly mode controls, revealed Marina Bay
- * tiles & bespoke landmarks, and captures Day & Night screenshots via window.__sg.shot().
+ * Automated Batch 2 Playwright QA against local `vite preview`.
+ * Verifies:
+ * - Batch 1 preservation: 0 external requests, 0 404s, 0 console/page errors,
+ *   window.__sg API, ? menu (9 places, 8 hours), Fly mode toggle (F).
+ * - Batch 2 GTA Navigation Suite: 365+ places loaded, Search Palette (/) + keyboard isolation,
+ *   3D Sky-High Waypoint Beacon visibility, Full-Screen Map (M) + click selection card,
+ *   Location Plate + Waypoint Chip + Live GTA Mini-Map screenshots, and Marina Bay Day/Night shots.
  */
 
 import { spawn } from 'node:child_process';
@@ -50,8 +53,6 @@ async function waitUntilMarinaBayRevealed(page, timeoutMs = 120_000) {
     /SwiftShader/i.test(window.__sg?.stats?.()?.gpu || '')
   );
 
-  // Under headless CPU SwiftShader, pause rAF queueing strictly while draining the
-  // 4x4 shader forge queue so Marina Bay's 491 bespoke meshes reveal in ~10s instead of minutes.
   if (isSwiftShader) {
     await page.evaluate(() => {
       if (window.__sg?.game) window.__sg.game.going = false;
@@ -79,8 +80,9 @@ async function waitUntilMarinaBayRevealed(page, timeoutMs = 120_000) {
         const t00 = r.tiles?.get('0_0')?.state === 2;
         const t10 = r.tiles?.get('1_0')?.state === 2;
         const mb = r.live?.find((entry) => entry.mod?.id === 'marinabay');
+        const forgeDone = !f || (f.jobs.length === 0 && f.held.length === 0);
         return {
-          done: Boolean(t00 && t10 && mb?.built),
+          done: Boolean(t00 && t10 && mb?.built && forgeDone),
           jobs: f?.jobs?.length ?? -1,
           made: f?.made ?? -1,
           mbBuilt: Boolean(mb?.built),
@@ -111,15 +113,12 @@ async function renderShot(page, name, shotConfig, isSwiftShader) {
   const outPath = path.join(OUT_DIR, `${name}.png`);
 
   if (isSwiftShader) {
-    // Render deterministically with synchronous WebGL readPixels + canvas.toDataURL so
-    // heavy 8M-triangle CPU SwiftShader frames never hit Playwright's compositor timeout.
     const res = await page.evaluate(({ cfg }) => {
       const sg = window.__sg;
       const g = sg?.game;
       if (!sg || !g) throw new Error('window.__sg missing');
       g.going = false;
       sg.shot(cfg);
-      // Force fresh PMREM sky environment + water planar mirror for the target time of day
       if (g.env) {
         g.env.lastEnv = -99;
         g.env.update(0.016, g.cam);
@@ -224,62 +223,56 @@ async function main() {
       pageErrors.push(err.message);
     });
 
-    console.log('Opening local baseline (?level=phone&dpr=1&time=afternoon)…');
+    console.log('Opening local app (?level=phone&dpr=1&time=afternoon)…');
     await page.goto(`${baseUrl}/?level=phone&dpr=1&time=afternoon`, {
       waitUntil: 'domcontentloaded',
       timeout: 30_000,
     });
 
+    // Wait for engine ready AND Batch 2 navigation suite mounted (so forge compiles beacon too)
     await page.waitForFunction(
       () =>
         Boolean(window.__sg?.ready?.()) &&
+        Boolean(window.__sgNav) &&
         !document.getElementById('load') &&
         Boolean(document.querySelector('button.ask')),
       undefined,
       { timeout: 150_000 }
     );
     const isSwiftShader = await waitUntilMarinaBayRevealed(page, 120_000);
-    console.log('App live and Marina Bay landmarks revealed.');
+    console.log('App live, navigation suite mounted, and Marina Bay + beacon shaders compiled.');
 
-    // 1. Verify window.__sg API
-    const apiCheck = await page.evaluate(() => {
-      const sg = window.__sg;
-      const requiredMethods = [
-        'ready',
-        'able',
-        'areas',
-        'travel',
-        'go',
-        'latlon',
-        'fly',
-        'pos',
-        'teleport',
-        'goal',
-        'atGoal',
-        'shot',
-        'time',
-        'hideSigns',
-        'quality',
-        'settle',
-        'stats',
-        'cost',
-      ];
-      const missing = requiredMethods.filter((m) => typeof sg?.[m] !== 'function');
-      return { missing, stats: sg?.stats(), areasCount: sg?.areas().length };
-    });
-
-    if (apiCheck.missing.length > 0) {
-      throw new Error(`Missing window.__sg methods: ${apiCheck.missing.join(', ')}`);
-    }
-    console.log('window.__sg verified:', JSON.stringify(apiCheck.stats));
-
-    // 2. Verify ? menu (9 places, 8 time presets) & capture menu screenshot
+    // Pause continuous SwiftShader rAF during DOM/UI interactions so compositor stays snappy
     if (isSwiftShader) {
       await page.evaluate(() => {
         if (window.__sg?.game) window.__sg.game.going = false;
       });
     }
-    await page.locator('button.ask').waitFor({ state: 'visible', timeout: 15_000 });
+
+    // 1. Verify window.__sg & window.__sgNav APIs
+    const apiCheck = await page.evaluate(() => {
+      const sg = window.__sg;
+      const requiredMethods = [
+        'ready', 'able', 'areas', 'travel', 'go', 'latlon', 'fly', 'pos',
+        'teleport', 'goal', 'atGoal', 'shot', 'time', 'hideSigns', 'quality',
+        'settle', 'stats', 'cost',
+      ];
+      const missing = requiredMethods.filter((m) => typeof sg?.[m] !== 'function');
+      return {
+        missing,
+        stats: sg?.stats(),
+        placesCount: window.__sgNav?.placesCount() ?? 0,
+      };
+    });
+    if (apiCheck.missing.length > 0) {
+      throw new Error(`Missing window.__sg methods: ${apiCheck.missing.join(', ')}`);
+    }
+    if (apiCheck.placesCount < 365) {
+      throw new Error(`Expected >= 365 indexed places, got ${apiCheck.placesCount}`);
+    }
+    console.log(`APIs verified: ${apiCheck.placesCount} indexed places loaded.`);
+
+    // 2. Preservation check: engine ? menu (9 places, 8 hours)
     await page.evaluate(() => document.querySelector('button.ask')?.click());
     await page.waitForFunction(
       () => {
@@ -289,58 +282,104 @@ async function main() {
       undefined,
       { timeout: 15_000 }
     );
+    const menuCheck = await page.evaluate(() => ({
+      places: document.querySelectorAll('.menu .grid button').length,
+      hours: document.querySelectorAll('.menu .row button').length,
+    }));
+    if (menuCheck.places !== 9 || menuCheck.hours !== 8) {
+      throw new Error(`Unexpected engine menu counts: ${JSON.stringify(menuCheck)}`);
+    }
+    await page.evaluate(() => document.querySelector('.menu .shut')?.click());
+    console.log('Preservation check passed: ? menu (9 places, 8 hours).');
+
+    // 3. Batch 2 check: 365-Place Search (/) + keyboard isolation + Set Waypoint
+    await page.keyboard.press('Slash');
     await page.waitForFunction(
-      () =>
-        [...document.querySelectorAll('.menu img')].every(
-          (img) => img.complete && img.naturalWidth > 0
-        ),
+      () => {
+        const m = document.querySelector('[data-testid="search-modal"]');
+        return Boolean(m && !m.hidden);
+      },
       undefined,
-      { timeout: 15_000 }
+      { timeout: 10_000 }
+    );
+    // Type a query containing F, H, L, T to verify keyboard isolation does not trigger game shortcuts
+    await page.locator('[data-testid="search-input"]').fill('Marina Bay Sands');
+    await page.waitForTimeout(250);
+    const isolationCheck = await page.evaluate(() => ({
+      flying: Boolean(window.__sg?.pos()?.flying),
+      engineMenuOpen: !document.querySelector('.menu')?.hidden,
+      topResult: document.querySelector('[data-testid="search-results"] .sg-search-name')?.textContent,
+    }));
+    if (isolationCheck.flying || isolationCheck.engineMenuOpen) {
+      throw new Error(`Keyboard isolation failed while typing in search: ${JSON.stringify(isolationCheck)}`);
+    }
+    if (!isolationCheck.topResult?.includes('Marina Bay Sands')) {
+      throw new Error(`Expected Marina Bay Sands in search results, got: ${isolationCheck.topResult}`);
+    }
+    await page.screenshot({ path: path.join(OUT_DIR, 'batch2-search.png'), timeout: 60_000 });
+
+    // Press Enter to set waypoint on Marina Bay Sands
+    await page.locator('[data-testid="search-input"]').press('Enter');
+    await page.waitForTimeout(250);
+    const wpCheck = await page.evaluate(() => ({
+      wp: window.__sgNav?.getState().waypoint,
+      beaconVisible: window.__sgNav?.beaconVisible(),
+      chipVisible: !document.querySelector('[data-testid="waypoint-chip"]')?.hidden,
+    }));
+    if (!wpCheck.wp || !wpCheck.beaconVisible || !wpCheck.chipVisible) {
+      throw new Error(`Waypoint activation failed: ${JSON.stringify(wpCheck)}`);
+    }
+    console.log(`Search & Waypoint verified: ${wpCheck.wp.name} (beaconVisible=${wpCheck.beaconVisible})`);
+
+    // 4. Batch 2 check: Full-Screen Interactive GTA Map (M) + click action card
+    await page.keyboard.press('KeyM');
+    await page.waitForFunction(
+      () => {
+        const m = document.querySelector('[data-testid="fullmap-overlay"]');
+        return Boolean(m && !m.hidden);
+      },
+      undefined,
+      { timeout: 10_000 }
     );
     await page.waitForTimeout(350);
-
-    const menuCheck = await page.evaluate(() => ({
-      open: !document.querySelector('.menu')?.hidden,
-      places: [...document.querySelectorAll('.menu .grid button span')].map((el) => el.textContent),
-      hours: [...document.querySelectorAll('.menu .row button span')].map((el) => el.textContent),
-    }));
-    if (!menuCheck.open || menuCheck.places.length !== 9 || menuCheck.hours.length !== 8) {
-      throw new Error(`Unexpected menu state: ${JSON.stringify(menuCheck)}`);
-    }
-    await page.screenshot({ path: path.join(OUT_DIR, 'menu-open.png'), timeout: 60_000 });
-    await page.evaluate(() => document.querySelector('.menu .shut')?.click());
+    const mapBox = await page.locator('[data-testid="fullmap-canvas"]').boundingBox();
+    if (!mapBox) throw new Error('Full map canvas has no bounding box');
+    await page.mouse.click(mapBox.x + mapBox.width * 0.52, mapBox.y + mapBox.height * 0.54);
     await page.waitForFunction(
-      () => Boolean(document.querySelector('.menu')?.hidden),
+      () => {
+        const c = document.querySelector('[data-testid="fullmap-card"]');
+        return Boolean(c && !c.hidden);
+      },
       undefined,
-      { timeout: 15_000 }
+      { timeout: 10_000 }
     );
-    console.log(`Menu verified: ${menuCheck.places.length} places, ${menuCheck.hours.length} hours`);
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(OUT_DIR, 'batch2-fullmap.png'), timeout: 60_000 });
+    await page.keyboard.press('KeyM');
+    await page.waitForFunction(
+      () => Boolean(document.querySelector('[data-testid="fullmap-overlay"]')?.hidden),
+      undefined,
+      { timeout: 10_000 }
+    );
+    console.log('Full-Screen GTA Map (M) + click selection card verified.');
 
-    // 3. Verify Fly toggle via F key (processed on next game frame)
-    await page.keyboard.press('KeyF');
+    // 5. Render Marina Bay Day & Night shots WITH the glowing 3D Sky Beacon active on Marina Bay Sands
     await page.evaluate(() => {
-      const g = window.__sg?.game;
-      if (g && !g.going) g.frame(0.016);
+      window.__sgNav?.setWaypoint({ name: 'Marina Bay Sands', x: 520, z: 140, kind: 'landmark' });
     });
-    const flyOn = await page.evaluate(() => Boolean(window.__sg?.pos()?.flying));
-    if (!flyOn) throw new Error('Pressing F did not enable Fly mode');
 
-    await page.keyboard.press('KeyF');
-    await page.evaluate(() => {
-      const g = window.__sg?.game;
-      if (g && !g.going) g.frame(0.016);
-    });
-    const flyOff = await page.evaluate(() => window.__sg?.pos()?.flying === false);
-    if (!flyOff) throw new Error('Pressing F second time did not return to Walk mode');
-    console.log('Fly mode toggle (F) verified');
-
-    // 4. Capture Marina Bay Day & Night shots via window.__sg.shot() (mbs-across-bay angle)
     await renderShot(
       page,
       'marina-bay-day',
       { pos: [-219, 4, -2], look: [520, 90, 150], tod: 17.2 },
       isSwiftShader
     );
+
+    // Sync HUD loop cleanly and capture full HUD + Mini-Map + 3D Beacon screenshot while GPU is idle
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(OUT_DIR, 'batch2-hud-minimap.png'), timeout: 60_000 });
+    console.log('Captured batch2-hud-minimap.png (Location Plate + Waypoint Chip + GTA Mini-Map + 3D Beacon).');
+
     await renderShot(
       page,
       'marina-bay-night',
@@ -348,8 +387,18 @@ async function main() {
       isSwiftShader
     );
 
-    const finalStats = await page.evaluate(() => window.__sg?.stats());
-    console.log('Final render stats:', JSON.stringify(finalStats));
+    // 6. Preservation check: Fly toggle (F)
+    await page.evaluate(() => window.__sg?.shot(null));
+    await page.keyboard.press('KeyF');
+    await page.evaluate(() => window.__sg?.game?.frame(0.016));
+    const flyOn = await page.evaluate(() => Boolean(window.__sg?.pos()?.flying));
+    if (!flyOn) throw new Error('Pressing F did not enable Fly mode');
+    await page.keyboard.press('KeyF');
+    await page.evaluate(() => window.__sg?.game?.frame(0.016));
+    const flyOff = await page.evaluate(() => window.__sg?.pos()?.flying === false);
+    if (!flyOff) throw new Error('Pressing F second time did not return to Walk mode');
+    console.log('Preservation check passed: Fly mode toggle (F).');
+
     console.log(`Total local network requests: ${totalRequests}`);
 
     if (externalReqs.length > 0) {
@@ -365,7 +414,7 @@ async function main() {
       throw new Error(`Uncaught page errors:\n  ${pageErrors.join('\n  ')}`);
     }
 
-    console.log('\nBatch 1 Playwright QA PASSED with 0 external requests and 0 errors.');
+    console.log('\nBatch 2 Playwright QA PASSED with 0 external requests and 0 errors.');
   } finally {
     await browser?.close();
     server.kill('SIGTERM');

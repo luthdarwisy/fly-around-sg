@@ -1,4 +1,5 @@
 import { installResilience } from './bootstrap/resilience';
+import { mountNavigationSuite } from './nav';
 import type { SgDebugApi } from './types/sg';
 
 const MIRRORED_ENGINE_ENTRY = '/assets/index-Deh_cC_m.js';
@@ -18,23 +19,19 @@ function bootMirroredEngine(): void {
 }
 
 /**
- * Resolves once the engine attaches window.__sg, ready for future src/ UI extensions
- * (such as the Batch 2 365-place search bar).
+ * Resolves once the engine attaches window.__sg and finishes initial live startup.
  */
-export function waitForSgApi(timeoutMs = 30_000): Promise<SgDebugApi> {
+export function waitForSgReady(timeoutMs = 180_000): Promise<SgDebugApi> {
   return new Promise((resolve, reject) => {
-    if (window.__sg) {
-      resolve(window.__sg);
-      return;
-    }
     const deadline = performance.now() + timeoutMs;
     const poll = () => {
-      if (window.__sg) {
-        resolve(window.__sg);
+      const sg = window.__sg;
+      if (sg && sg.ready()) {
+        resolve(sg);
         return;
       }
       if (performance.now() > deadline) {
-        reject(new Error('Timed out waiting for window.__sg'));
+        reject(new Error('Timed out waiting for window.__sg.ready()'));
         return;
       }
       requestAnimationFrame(poll);
@@ -46,3 +43,9 @@ export function waitForSgApi(timeoutMs = 30_000): Promise<SgDebugApi> {
 const canvas = document.getElementById('view') as HTMLCanvasElement | null;
 installResilience(canvas);
 bootMirroredEngine();
+
+void waitForSgReady()
+  .then((sg) => mountNavigationSuite(sg))
+  .catch((err) => {
+    console.warn('Navigation suite could not start:', err);
+  });
