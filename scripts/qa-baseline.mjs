@@ -229,18 +229,19 @@ async function main() {
       timeout: 30_000,
     });
 
-    // Wait for engine ready AND Batch 2 navigation suite mounted (so forge compiles beacon too)
+    // Wait for engine ready AND Batch 2/3 suites mounted (so forge compiles beacon, glow, and rain shaders too)
     await page.waitForFunction(
       () =>
         Boolean(window.__sg?.ready?.()) &&
         Boolean(window.__sgNav) &&
+        Boolean(window.__sgWeather) &&
         !document.getElementById('load') &&
         Boolean(document.querySelector('button.ask')),
       undefined,
       { timeout: 150_000 }
     );
     const isSwiftShader = await waitUntilMarinaBayRevealed(page, 120_000);
-    console.log('App live, navigation suite mounted, and Marina Bay + beacon shaders compiled.');
+    console.log('App live, navigation & atmosphere suites mounted, and all shaders compiled.');
 
     // Pause continuous SwiftShader rAF during DOM/UI interactions so compositor stays snappy
     if (isSwiftShader) {
@@ -387,7 +388,54 @@ async function main() {
       isSwiftShader
     );
 
-    // 6. Preservation check: Fly toggle (F)
+    // 6. Batch 3 check: Weather popover + Tropical Rain + Night Street-Lamp Glow
+    await page.locator('[data-testid="weather-toggle"]').click();
+    await page.waitForFunction(
+      () => {
+        const pop = document.querySelector('[data-testid="weather-popover"]');
+        return Boolean(pop && !pop.hidden);
+      },
+      undefined,
+      { timeout: 10_000 }
+    );
+    const weatherOpts = await page.evaluate(
+      () => document.querySelectorAll('[data-weather-opt]').length
+    );
+    if (weatherOpts !== 4) {
+      throw new Error(`Expected 4 weather options, got ${weatherOpts}`);
+    }
+    await page.locator('[data-weather-opt="rain"]').click();
+    // Snap weather instantly for deterministic screenshot + assert active rain & glow points
+    const wxCheck = await page.evaluate(() => {
+      window.__sgWeather?.set('rain', true);
+      return {
+        state: window.__sgWeather?.get(),
+        rainActive: window.__sgWeather?.rainActive(),
+        glowCount: window.__sgWeather?.glowCount() ?? 0,
+      };
+    });
+    if (!wxCheck.rainActive || wxCheck.glowCount <= 0) {
+      throw new Error(`Batch 3 atmosphere check failed: ${JSON.stringify(wxCheck)}`);
+    }
+    console.log(`Atmosphere verified: rainActive=${wxCheck.rainActive}, glowPoints=${wxCheck.glowCount}`);
+
+    await renderShot(
+      page,
+      'batch3-rain',
+      { pos: [-219, 4, -2], look: [520, 90, 150], tod: 17.2 },
+      isSwiftShader
+    );
+
+    // Clear rain and capture aerial night view showcasing Night Street-Lamp Glow across Singapore avenues
+    await page.evaluate(() => window.__sgWeather?.set('clear', true));
+    await renderShot(
+      page,
+      'batch3-night-glow',
+      { pos: [-260, 155, -220], look: [420, 15, 130], tod: 21.0 },
+      isSwiftShader
+    );
+
+    // 7. Preservation check: Fly toggle (F)
     await page.evaluate(() => window.__sg?.shot(null));
     await page.keyboard.press('KeyF');
     await page.evaluate(() => window.__sg?.game?.frame(0.016));

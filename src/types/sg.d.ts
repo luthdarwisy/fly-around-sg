@@ -50,6 +50,28 @@ export interface SgAreaSummary {
   landmarks?: SgLandmarkMeta[];
 }
 
+export interface SgTileRecord {
+  key: string;
+  i: number;
+  j: number;
+  state: number;
+  block?: {
+    lights?: Float32Array;
+  };
+}
+
+export interface SgEnvUniforms {
+  uHaze: { value: THREE.Color };
+  uHazeSun: { value: THREE.Color };
+  uZenith: { value: THREE.Color };
+  uSkM: { value: THREE.Vector4 };
+  uSkT: { value: THREE.Vector3 };
+  uSun: { value: THREE.Vector3 };
+  uSunCol: { value: THREE.Color };
+  uNight: { value: number };
+  uTime: { value: number };
+}
+
 export interface SgGameInstance {
   scene: THREE.Scene;
   cam: THREE.PerspectiveCamera;
@@ -74,12 +96,24 @@ export interface SgGameInstance {
     height: (x: number, z: number) => number;
     fromLatLon: (lat: number, lon: number) => [number, number];
     toLatLon: (x: number, z: number) => [number, number];
+    tiles: Map<string, SgTileRecord>;
     idle: boolean;
   };
   env: {
     hour: number;
     live: boolean;
     night: number;
+    exposure: number;
+    exposed: number;
+    sunI: number;
+    hemiI: number;
+    envI: number;
+    sun: THREE.DirectionalLight;
+    hemi: THREE.HemisphereLight;
+    stars: THREE.Points;
+    u: SgEnvUniforms;
+    apply: (rebuildEnv?: boolean) => void;
+    update: (dt: number, cam: THREE.Camera) => void;
     forge?: {
       sift: () => void;
       pump: () => void;

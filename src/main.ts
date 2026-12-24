@@ -1,3 +1,4 @@
+import { mountAtmosphereSuite } from './atmosphere';
 import { installResilience } from './bootstrap/resilience';
 import { mountNavigationSuite } from './nav';
 import type { SgDebugApi } from './types/sg';
@@ -45,7 +46,10 @@ installResilience(canvas);
 bootMirroredEngine();
 
 void waitForSgReady()
-  .then((sg) => mountNavigationSuite(sg))
+  .then(async (sg) => {
+    await mountNavigationSuite(sg);
+    await mountAtmosphereSuite(sg);
+  })
   .catch((err) => {
-    console.warn('Navigation suite could not start:', err);
+    console.warn('Extension suites could not start:', err);
   });
