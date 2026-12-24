@@ -1,0 +1,3216 @@
+{
+ "region": "downtown",
+ "area": "raffles",
+ "checked": "2026-12-23",
+ "attribution": "Positions © OpenStreetMap contributors, ODbL 1.0.",
+ "orderRule": "Boat Quay order follows the OpenStreetMap positions, from the Cavenagh Bridge end upriver. It has gaps where a shop is not confirmed. Cavenagh Bridge, Anderson Bridge, Hitachi Tower and the Raffles Place MRT exits are in marinabay.json.",
+ "places": [
+  {
+   "id": "boat-quay-the-penny-black",
+   "name": "The Penny Black",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.285933,
+   "lon": 103.850031,
+   "x": -664.26,
+   "z": -103.16,
+   "faces": "Boat Quay",
+   "order": 1,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3980085399"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-harry-s",
+   "name": "Harry's",
+   "type": "bar",
+   "floor": "L1",
+   "unit": "28 Boat Quay",
+   "lat": 1.285993,
+   "lon": 103.8499679,
+   "x": -671.28,
+   "z": -109.79,
+   "faces": "Boat Quay",
+   "order": 2,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3756952871"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-dark-horse",
+   "name": "Dark Horse",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.286057,
+   "lon": 103.8497752,
+   "x": -692.72,
+   "z": -116.87,
+   "faces": "Boat Quay",
+   "order": 3,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/9671017336"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-dallas-restaurant-and-bar",
+   "name": "Dallas Restaurant and Bar",
+   "type": "bar",
+   "floor": "L1",
+   "unit": "31 Boat Quay",
+   "lat": 1.2861304,
+   "lon": 103.8498651,
+   "x": -682.72,
+   "z": -124.99,
+   "faces": "Boat Quay",
+   "order": 4,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3756952869"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-a-bar-called-bar",
+   "name": "A Bar Called Bar",
+   "type": "bar",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-byd-boat-quay-1826",
+   "name": "BYD Boat Quay 1826",
+   "type": "restaurant",
+   "floor": "upper",
+   "unit": "34 Boat Quay",
+   "lat": 1.2862602,
+   "lon": 103.8497664,
+   "x": -693.7,
+   "z": -139.34,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3756952873"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-38-bar",
+   "name": "38 Bar",
+   "type": "bar",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-bq-bar",
+   "name": "BQ Bar",
+   "type": "bar",
+   "floor": "L1",
+   "unit": "39 Boat Quay",
+   "lat": 1.2865069,
+   "lon": 103.8495843,
+   "x": -713.97,
+   "z": -166.61,
+   "faces": "Boat Quay",
+   "order": 5,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3756952866"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-the-board-room",
+   "name": "The Board Room",
+   "type": "bar",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-tian-tian-fisherman-s-pier-seafood-restaurant",
+   "name": "Tian Tian Fisherman's Pier Seafood Restaurant",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.2866207,
+   "lon": 103.8495128,
+   "x": -721.92,
+   "z": -179.2,
+   "faces": "Boat Quay",
+   "order": 6,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11135386719"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-seafood-by-the-river",
+   "name": "Seafood by the River",
+   "type": "restaurant",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-zaffron-tandoori-restaurant",
+   "name": "Zaffron Tandoori Restaurant",
+   "type": "restaurant",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-shahi-maharaja",
+   "name": "Shahi Maharaja",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.2868595,
+   "lon": 103.8494116,
+   "x": -733.19,
+   "z": -205.6,
+   "faces": "Boat Quay",
+   "order": 7,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/1093375761"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-indian-house",
+   "name": "Indian House",
+   "type": "restaurant",
+   "floor": "L1",
+   "unit": "49 Boat Quay",
+   "lat": 1.2869409,
+   "lon": 103.8493875,
+   "x": -735.87,
+   "z": -214.6,
+   "faces": "Boat Quay",
+   "order": 8,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3756960624"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-shoushin-izakaya-sake-bar",
+   "name": "Shoushin Izakaya & Sake Bar",
+   "type": "restaurant",
+   "floor": "L1",
+   "unit": "52 Boat Quay",
+   "lat": 1.2870836,
+   "lon": 103.8493413,
+   "x": -741.01,
+   "z": -230.38,
+   "faces": "Boat Quay",
+   "order": 9,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5308445085"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-shrimp-prawn-seafood",
+   "name": "Shrimp Prawn Seafood",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.28713,
+   "lon": 103.8493272,
+   "x": -742.58,
+   "z": -235.51,
+   "faces": "Boat Quay",
+   "order": 10,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11114390069"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-my-little-spanish-place",
+   "name": "My Little Spanish Place",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.2871824,
+   "lon": 103.8493218,
+   "x": -743.18,
+   "z": -241.3,
+   "faces": "Boat Quay",
+   "order": 11,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5308445101"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-master-leong-s-kitchen",
+   "name": "Master Leong's Kitchen",
+   "type": "restaurant",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-sahara-bar-restaurant",
+   "name": "Sahara Bar & Restaurant",
+   "type": "restaurant",
+   "floor": "L1",
+   "unit": "58 Boat Quay",
+   "lat": 1.287386,
+   "lon": 103.8492928,
+   "x": -746.41,
+   "z": -263.82,
+   "faces": "Boat Quay",
+   "order": 12,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5308445090"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-haldi-mexicana",
+   "name": "Haldi & Mexicana",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.2875228,
+   "lon": 103.8492912,
+   "x": -746.58,
+   "z": -278.94,
+   "faces": "Boat Quay",
+   "order": 13,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5308445107"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-marina-sea-food-house",
+   "name": "Marina Sea Food House",
+   "type": "restaurant",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-upstairs",
+   "name": "Upstairs",
+   "type": "bar",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-sultan-palace",
+   "name": "Sultan Palace",
+   "type": "restaurant",
+   "floor": "L1",
+   "unit": "73 Boat Quay",
+   "lat": 1.2880896,
+   "lon": 103.8493166,
+   "x": -743.76,
+   "z": -341.61,
+   "faces": "Boat Quay",
+   "order": 14,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5308445102"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-sg-bbq-bar",
+   "name": "SG BBQ Bar",
+   "type": "restaurant",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-southbridge",
+   "name": "Southbridge",
+   "type": "bar",
+   "floor": "upper",
+   "lat": 1.2884004,
+   "lon": 103.8491872,
+   "x": -758.16,
+   "z": -375.98,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/10729927106"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-george-town-tze-char-and-craft-beer",
+   "name": "George Town Tze Char and Craft Beer",
+   "type": "restaurant",
+   "lat": 1.2870802,
+   "lon": 103.8493953,
+   "x": -735.0,
+   "z": -230.0,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.google.com/maps"
+   ],
+   "checkedHow": "Shown open on Google Maps 2026-12-23 and nowhere else I looked. It needs a second source before it goes on a sign.",
+   "note": "Position is the middle of the Boat Quay row, not the shop."
+  },
+  {
+   "id": "boat-quay-skinny-s-lounge",
+   "name": "Skinny's Lounge",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.2885918,
+   "lon": 103.8491997,
+   "x": -756.77,
+   "z": -397.14,
+   "faces": "Boat Quay",
+   "order": 15,
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/4583483792"
+   ],
+   "checkedHow": "Mapped in OpenStreetMap and shown open on Google Maps 2026-12-23."
+  },
+  {
+   "id": "boat-quay-pasta-fresca-da-salvatore",
+   "name": "Pasta Fresca Da Salvatore",
+   "type": "restaurant",
+   "unit": "30 Boat Quay",
+   "lat": 1.286087,
+   "lon": 103.8498962,
+   "x": -679.26,
+   "z": -120.19,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756952872"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-10-17."
+  },
+  {
+   "id": "boat-quay-charlie-s-tapas-grill-bar",
+   "name": "Charlie's Tapas, Grill & Bar",
+   "type": "restaurant",
+   "unit": "32 Boat Quay",
+   "lat": 1.2861733,
+   "lon": 103.8498339,
+   "x": -686.19,
+   "z": -129.73,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756952868"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "boat-quay-charlie-s-paradiso",
+   "name": "Charlie's Paradiso",
+   "type": "bar",
+   "unit": "32 Boat Quay",
+   "lat": 1.2861528,
+   "lon": 103.8498052,
+   "x": -689.38,
+   "z": -127.46,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756952867"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2015-09-24."
+  },
+  {
+   "id": "boat-quay-kin-tub-thai-mookata",
+   "name": "Kin Tub Thai Mookata",
+   "type": "restaurant",
+   "unit": "51 Boat Quay",
+   "lat": 1.2870415,
+   "lon": 103.8493524,
+   "x": -739.77,
+   "z": -225.72,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/1373486122"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2025-12-24."
+  },
+  {
+   "id": "boat-quay-kinara",
+   "name": "Kinara",
+   "type": "bar",
+   "unit": "55 Boat Quay",
+   "lat": 1.2872289,
+   "lon": 103.8493201,
+   "x": -743.37,
+   "z": -246.44,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756961225"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-14."
+  },
+  {
+   "id": "boat-quay-pilcrow",
+   "name": "Pilcrow",
+   "type": "bar",
+   "unit": "60 Boat Quay",
+   "lat": 1.2874788,
+   "lon": 103.8492914,
+   "x": -746.56,
+   "z": -274.08,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445098"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-09-05."
+  },
+  {
+   "id": "boat-quay-tandoori-zaika",
+   "name": "Tandoori Zaika",
+   "type": "restaurant",
+   "unit": "70 Boat Quay",
+   "lat": 1.2879434,
+   "lon": 103.8493156,
+   "x": -743.87,
+   "z": -325.45,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756961227"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-13."
+  },
+  {
+   "id": "boat-quay-aburiya",
+   "name": "Aburiya",
+   "type": "restaurant",
+   "unit": "78 Boat Quay",
+   "lat": 1.2883206,
+   "lon": 103.8492746,
+   "x": -748.43,
+   "z": -367.15,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756952870"
+   ],
+   "checkedHow": "OpenStreetMap only; Google Maps did not list it on 2026-12-23. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-02."
+  },
+  {
+   "id": "boat-quay-beat-capsule-hostel",
+   "name": "BEAT. Capsule Hostel",
+   "type": "hostel",
+   "unit": "50 Boat Quay",
+   "lat": 1.2869813,
+   "lon": 103.849334,
+   "x": -741.82,
+   "z": -219.07,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/13300970201"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "OpenStreetMap entry last edited 2025-11-13."
+  },
+  {
+   "id": "boat-quay-cube-boutique-capsule-hotel-boat-quay",
+   "name": "CUBE Boutique Capsule Hotel @ Boat Quay",
+   "type": "hostel",
+   "unit": "70-72 Boat Quay",
+   "lat": 1.2881702,
+   "lon": 103.8493117,
+   "x": -744.3,
+   "z": -350.52,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/13577247201"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "OpenStreetMap entry last edited 2026-02-18."
+  },
+  {
+   "id": "boat-quay-5footway-inn",
+   "name": "5footway.inn",
+   "type": "hostel",
+   "unit": "73-76 Boat Quay",
+   "lat": 1.2882021,
+   "lon": 103.8491959,
+   "x": -757.19,
+   "z": -354.05,
+   "faces": "Boat Quay",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4302906627"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "OpenStreetMap entry last edited 2023-10-17."
+  },
+  {
+   "id": "raffles-place-park",
+   "name": "Raffles Place Park",
+   "type": "park",
+   "lat": 1.2838561,
+   "lon": 103.8515019,
+   "x": -500.57,
+   "z": 126.48,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/106193383"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "one-raffles-place",
+   "name": "One Raffles Place",
+   "type": "tower",
+   "lat": 1.2843663,
+   "lon": 103.850888,
+   "x": -568.89,
+   "z": 70.07,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999293"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "uob-plaza",
+   "name": "UOB Plaza",
+   "type": "tower",
+   "lat": 1.2853825,
+   "lon": 103.8507565,
+   "x": -583.52,
+   "z": -42.29,
+   "faces": "Boat Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/106193385"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "uob-plaza-tower-1",
+   "name": "UOB Plaza Tower 1",
+   "type": "tower",
+   "lat": 1.2854799,
+   "lon": 103.8502118,
+   "x": -644.14,
+   "z": -53.06,
+   "faces": "Boat Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/335167827"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "uob-plaza-tower-2",
+   "name": "UOB Plaza Tower 2",
+   "type": "tower",
+   "lat": 1.2854249,
+   "lon": 103.8511772,
+   "x": -536.7,
+   "z": -46.98,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999282"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "ocbc-centre",
+   "name": "OCBC Centre",
+   "type": "tower",
+   "lat": 1.2850172,
+   "lon": 103.8492138,
+   "x": -755.2,
+   "z": -1.9,
+   "faces": "Chulia Street",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999325"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "republic-plaza",
+   "name": "Republic Plaza",
+   "type": "tower",
+   "lat": 1.283164,
+   "lon": 103.8507929,
+   "x": -579.47,
+   "z": 203.0,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999304"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "singapore-land-tower",
+   "name": "Singapore Land Tower",
+   "type": "tower",
+   "lat": 1.2847144,
+   "lon": 103.8520186,
+   "x": -443.07,
+   "z": 31.58,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/46595418"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "30-raffles-place",
+   "name": "30 Raffles Place",
+   "type": "tower",
+   "lat": 1.2841661,
+   "lon": 103.851967,
+   "x": -448.81,
+   "z": 92.2,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/106193388"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "OpenStreetMap still says Chevron House."
+  },
+  {
+   "id": "the-arcade",
+   "name": "The Arcade",
+   "type": "building",
+   "lat": 1.2836072,
+   "lon": 103.8520621,
+   "x": -438.23,
+   "z": 154.0,
+   "faces": "Collyer Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999284"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "ocean-financial-centre",
+   "name": "Ocean Financial Centre",
+   "type": "tower",
+   "lat": 1.283234,
+   "lon": 103.8520211,
+   "x": -442.79,
+   "z": 195.26,
+   "faces": "Collyer Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/172915346"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "six-battery-road",
+   "name": "Six Battery Road",
+   "type": "tower",
+   "lat": 1.2854806,
+   "lon": 103.8518442,
+   "x": -462.48,
+   "z": -53.14,
+   "faces": "Battery Road",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/172916311"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "bank-of-china-building",
+   "name": "Bank of China Building",
+   "type": "tower",
+   "lat": 1.2856992,
+   "lon": 103.8522565,
+   "x": -416.59,
+   "z": -77.31,
+   "faces": "Battery Road",
+   "visible": "route",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/way/106193390"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "OpenStreetMap maps it as BOC; the building name was not checked. OpenStreetMap entry last edited 2024-04-12."
+  },
+  {
+   "id": "maybank-tower",
+   "name": "Maybank Tower",
+   "type": "tower",
+   "lat": 1.285883,
+   "lon": 103.8525238,
+   "x": -386.85,
+   "z": -97.63,
+   "faces": "Battery Road",
+   "visible": "route",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/way/106193386"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "OpenStreetMap maps it as a Maybank branch. OpenStreetMap entry last edited 2023-09-22."
+  },
+  {
+   "id": "hsbc-building",
+   "name": "HSBC Building",
+   "type": "tower",
+   "lat": 1.2850848,
+   "lon": 103.8528109,
+   "x": -354.9,
+   "z": -9.38,
+   "faces": "Battery Road",
+   "visible": "route",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/way/46595384"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "Tenant of the tower was not checked; HSBC may have moved. OpenStreetMap entry last edited 2021-04-27."
+  },
+  {
+   "id": "myp-centre",
+   "name": "MYP Centre",
+   "type": "tower",
+   "lat": 1.2849186,
+   "lon": 103.8523117,
+   "x": -410.45,
+   "z": 9.0,
+   "faces": "Battery Road",
+   "visible": "route",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999283"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere.",
+   "note": "May be redeveloping; not checked. OpenStreetMap entry last edited 2026-12-19."
+  },
+  {
+   "id": "tung-centre",
+   "name": "Tung Centre",
+   "type": "tower",
+   "lat": 1.2846233,
+   "lon": 103.8527173,
+   "x": -365.31,
+   "z": 41.65,
+   "faces": "Collyer Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/46595385"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "cimb-plaza",
+   "name": "CIMB Plaza",
+   "type": "tower",
+   "lat": 1.2841895,
+   "lon": 103.8522348,
+   "x": -419.01,
+   "z": 89.62,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999336"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "capitaspring",
+   "name": "CapitaSpring",
+   "type": "tower",
+   "lat": 1.2842187,
+   "lon": 103.8500317,
+   "x": -664.18,
+   "z": 86.39,
+   "faces": "Market Street",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/694047464"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "bank-of-singapore-centre",
+   "name": "Bank of Singapore Centre",
+   "type": "tower",
+   "lat": 1.2841088,
+   "lon": 103.8505896,
+   "x": -602.09,
+   "z": 98.54,
+   "faces": "Market Street",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999341"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "one-finlayson-green",
+   "name": "One Finlayson Green",
+   "type": "tower",
+   "lat": 1.2822493,
+   "lon": 103.8512767,
+   "x": -525.63,
+   "z": 304.14,
+   "faces": "Finlayson Green",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/314352312"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "bharat-building",
+   "name": "Bharat Building",
+   "type": "building",
+   "lat": 1.2834298,
+   "lon": 103.8511216,
+   "x": -542.89,
+   "z": 173.61,
+   "faces": "D'Almeida Street",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/47345002"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "oue-link",
+   "name": "OUE Link",
+   "type": "bridge",
+   "lat": 1.2837864,
+   "lon": 103.852851,
+   "x": -350.43,
+   "z": 134.19,
+   "faces": "Collyer Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/407951337"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "asian-civilisations-museum",
+   "name": "Asian Civilisations Museum",
+   "type": "museum",
+   "lat": 1.2874463,
+   "lon": 103.8514197,
+   "x": -509.72,
+   "z": -270.48,
+   "faces": "Singapore River",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/46595390"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "victoria-theatre-and-concert-hall",
+   "name": "Victoria Theatre and Concert Hall",
+   "type": "theatre",
+   "lat": 1.2883505,
+   "lon": 103.8515909,
+   "x": -490.66,
+   "z": -370.46,
+   "faces": "Empress Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3899820"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "the-arts-house",
+   "name": "The Arts House",
+   "type": "theatre",
+   "lat": 1.2886638,
+   "lon": 103.8510684,
+   "x": -548.81,
+   "z": -405.1,
+   "faces": "Old Parliament Lane",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/243427705"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "dalhousie-obelisk",
+   "name": "Dalhousie Obelisk",
+   "type": "monument",
+   "lat": 1.2874478,
+   "lon": 103.852223,
+   "x": -420.32,
+   "z": -270.65,
+   "faces": "Empress Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/393739717"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "raffles-landing-site",
+   "name": "Raffles' Landing Site",
+   "type": "monument",
+   "lat": 1.2877192,
+   "lon": 103.8507866,
+   "x": -580.17,
+   "z": -300.66,
+   "faces": "Singapore River",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/4601396854"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "yueh-hai-ching-temple",
+   "name": "Yueh Hai Ching Temple",
+   "type": "temple",
+   "lat": 1.2845554,
+   "lon": 103.8493174,
+   "x": -743.67,
+   "z": 49.16,
+   "faces": "Phillip Street",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/way/171999290"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "masjid-moulana-mohd-ali",
+   "name": "Masjid Moulana Mohd Ali",
+   "type": "mosque",
+   "lat": 1.2853335,
+   "lon": 103.8500184,
+   "x": -665.66,
+   "z": -36.87,
+   "faces": "UOB Plaza",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/2719632989"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "homage-to-newton",
+   "name": "Homage to Newton",
+   "type": "artwork",
+   "lat": 1.2853193,
+   "lon": 103.8505451,
+   "x": -607.05,
+   "z": -35.3,
+   "faces": "UOB Plaza",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/6412421051"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "bird",
+   "name": "Bird",
+   "type": "artwork",
+   "lat": 1.2857692,
+   "lon": 103.8507359,
+   "x": -585.81,
+   "z": -85.05,
+   "faces": "Boat Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/6412419022"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "the-river-merchants",
+   "name": "The River Merchants",
+   "type": "artwork",
+   "lat": 1.2861097,
+   "lon": 103.852446,
+   "x": -395.5,
+   "z": -122.7,
+   "faces": "Singapore River, Fullerton Hotel side",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/6516545398"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "the-first-generation",
+   "name": "The First Generation",
+   "type": "artwork",
+   "lat": 1.2864112,
+   "lon": 103.8525875,
+   "x": -379.76,
+   "z": -156.03,
+   "faces": "Singapore River, Cavenagh Bridge",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/5290885221"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "progress-and-advancement",
+   "name": "Progress and Advancement",
+   "type": "artwork",
+   "lat": 1.2848122,
+   "lon": 103.8514768,
+   "x": -503.36,
+   "z": 20.76,
+   "faces": "Raffles Place",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/6954896685"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "singapore-river-cruise-boat-quay",
+   "name": "Singapore River Cruise ticket office",
+   "type": "pier",
+   "lat": 1.286491,
+   "lon": 103.8496795,
+   "x": -703.37,
+   "z": -164.86,
+   "faces": "Boat Quay",
+   "visible": "route",
+   "status": "open",
+   "sources": [
+    "https://www.openstreetmap.org/node/6939018371"
+   ],
+   "checkedHow": "OpenStreetMap, data of 2026-12-22. Not checked elsewhere."
+  },
+  {
+   "id": "raffles-paul",
+   "name": "PAUL",
+   "type": "bakery",
+   "floor": "L1",
+   "lat": 1.283511,
+   "lon": 103.8517142,
+   "x": -476.94,
+   "z": 164.64,
+   "faces": "Ocean Financial Centre (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/6361799518"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-ya-kun-kaya-toast",
+   "name": "Ya Kun Kaya Toast",
+   "type": "cafe",
+   "floor": "B1",
+   "lat": 1.284731,
+   "lon": 103.851032,
+   "x": -552.86,
+   "z": 29.74,
+   "faces": "One Raffles Place (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/6815380210"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-city-hot-pot",
+   "name": "City Hot Pot",
+   "type": "restaurant",
+   "floor": "L4",
+   "unit": "#04-28",
+   "lat": 1.2838435,
+   "lon": 103.8511263,
+   "x": -542.37,
+   "z": 127.87,
+   "faces": "One Raffles Place (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11898833302"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-the-daily-cut",
+   "name": "The Daily Cut",
+   "type": "restaurant",
+   "floor": "B1",
+   "lat": 1.2841639,
+   "lon": 103.8512025,
+   "x": -533.89,
+   "z": 92.45,
+   "faces": "One Raffles Place (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5855468987"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-vibe-bistro",
+   "name": "VIBE Bistro",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.2840897,
+   "lon": 103.851192,
+   "x": -535.06,
+   "z": 100.65,
+   "faces": "One Raffles Place (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11813192970"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-sanger",
+   "name": "Sanger",
+   "type": "fast_food",
+   "floor": "L1",
+   "unit": "01-06",
+   "lat": 1.2843731,
+   "lon": 103.8521776,
+   "x": -425.37,
+   "z": 69.32,
+   "faces": "30 Raffles Place (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11918907391"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-the-sandwich-shop",
+   "name": "The Sandwich Shop",
+   "type": "fast_food",
+   "floor": "L1",
+   "lat": 1.2842619,
+   "lon": 103.8524554,
+   "x": -394.46,
+   "z": 81.61,
+   "faces": "16 Collyer Quay (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11918907395"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-market-street-hawker-centre",
+   "name": "Market Street Hawker Centre",
+   "type": "food_court",
+   "floor": "L2-L3",
+   "lat": 1.2847738,
+   "lon": 103.8502341,
+   "x": -641.65,
+   "z": 25.01,
+   "faces": "CapitaSpring (indoors)",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/7013126185"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-quay-house",
+   "name": "Quay House",
+   "type": "restaurant",
+   "floor": "L1",
+   "lat": 1.2858595,
+   "lon": 103.8495947,
+   "x": -712.81,
+   "z": -95.03,
+   "faces": "51 Circular Road",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3913858665"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-hero-s",
+   "name": "Hero's",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.286446,
+   "lon": 103.8490451,
+   "x": -773.97,
+   "z": -159.88,
+   "faces": "69 Circular Road",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/5426441056"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-the-public-house",
+   "name": "The Public House",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.286296,
+   "lon": 103.8493082,
+   "x": -744.69,
+   "z": -143.3,
+   "faces": "42 Circular Road",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3980085397"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-mogambo-bar-restaurant",
+   "name": "Mogambo Bar & Restaurant",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.2862476,
+   "lon": 103.8494687,
+   "x": -726.83,
+   "z": -137.94,
+   "faces": "3 Canton Street",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/3980085396"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "raffles-molly-malone-s",
+   "name": "Molly Malone's",
+   "type": "bar",
+   "floor": "L1",
+   "lat": 1.2858802,
+   "lon": 103.8493706,
+   "x": -737.75,
+   "z": -97.32,
+   "faces": "56 Circular Road",
+   "visible": "directory",
+   "status": "open",
+   "sources": [
+    "https://www.google.com/maps",
+    "https://www.openstreetmap.org/node/11672821357"
+   ],
+   "checkedHow": "OpenStreetMap and Google Maps 2026-12-23 agree.",
+   "note": "Street door not checked."
+  },
+  {
+   "id": "osm-1-altitude-rooftop-gallery-bar",
+   "name": "1-Altitude Rooftop Gallery & Bar",
+   "type": "bar",
+   "lat": 1.2847415,
+   "lon": 103.8510968,
+   "x": -545.65,
+   "z": 28.58,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/2231979054"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-04-19."
+  },
+  {
+   "id": "osm-mcdonald-s",
+   "name": "McDonald's",
+   "type": "fast_food",
+   "lat": 1.2858396,
+   "lon": 103.8499658,
+   "x": -671.51,
+   "z": -92.83,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/2402530866"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-05-18."
+  },
+  {
+   "id": "osm-beijing-roast-duck-house",
+   "name": "Beijing Roast Duck House",
+   "type": "restaurant",
+   "lat": 1.2878435,
+   "lon": 103.8493101,
+   "x": -744.48,
+   "z": -314.4,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3756960623"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-17."
+  },
+  {
+   "id": "osm-hot-shotz",
+   "name": "Hot Shotz",
+   "type": "fast_food",
+   "lat": 1.2863502,
+   "lon": 103.8494199,
+   "x": -732.26,
+   "z": -149.29,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3980085400"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-flair",
+   "name": "Flair",
+   "type": "shop",
+   "lat": 1.2862258,
+   "lon": 103.849187,
+   "x": -758.18,
+   "z": -135.53,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/3982477361"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2016-02-01."
+  },
+  {
+   "id": "osm-59-com",
+   "name": "59.com",
+   "type": "restaurant",
+   "floor": "OSM level 0",
+   "lat": 1.2863035,
+   "lon": 103.8497271,
+   "x": -698.08,
+   "z": -144.13,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4416409275"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-katanashi",
+   "name": "Katanashi",
+   "type": "restaurant",
+   "lat": 1.2882692,
+   "lon": 103.8492767,
+   "x": -748.2,
+   "z": -361.47,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4443046389"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2020-11-30."
+  },
+  {
+   "id": "osm-harvest-seafood",
+   "name": "Harvest Seafood",
+   "type": "restaurant",
+   "lat": 1.2863838,
+   "lon": 103.8496608,
+   "x": -705.45,
+   "z": -153.0,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4583483587"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-yabai-izakaya",
+   "name": "Yabai Izakaya",
+   "type": "restaurant",
+   "lat": 1.2873297,
+   "lon": 103.8492942,
+   "x": -746.25,
+   "z": -257.59,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4583483789"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-14."
+  },
+  {
+   "id": "osm-vespetta",
+   "name": "Vespetta",
+   "type": "bar",
+   "lat": 1.2865333,
+   "lon": 103.8495492,
+   "x": -717.87,
+   "z": -169.53,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4583483795"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-standard-chartered",
+   "name": "Standard Chartered",
+   "type": "bank",
+   "lat": 1.2852425,
+   "lon": 103.8517099,
+   "x": -477.42,
+   "z": -26.81,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4724612484"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-08-12."
+  },
+  {
+   "id": "osm-hl-bank",
+   "name": "HL Bank",
+   "type": "bank",
+   "lat": 1.2847339,
+   "lon": 103.8528462,
+   "x": -350.97,
+   "z": 29.42,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4724612689"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2017-03-10."
+  },
+  {
+   "id": "osm-bnp-paribas",
+   "name": "BNP Paribas",
+   "type": "bank",
+   "lat": 1.2844674,
+   "lon": 103.8527707,
+   "x": -359.37,
+   "z": 58.89,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4724612690"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2021-08-22."
+  },
+  {
+   "id": "osm-ig",
+   "name": "IG",
+   "type": "bank",
+   "lat": 1.2850662,
+   "lon": 103.8525201,
+   "x": -387.26,
+   "z": -7.32,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4724857820"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2017-03-10."
+  },
+  {
+   "id": "osm-hsbc",
+   "name": "HSBC",
+   "type": "bank",
+   "floor": "OSM level 0",
+   "lat": 1.2846529,
+   "lon": 103.8517779,
+   "x": -469.85,
+   "z": 38.38,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4724857821"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-08-19."
+  },
+  {
+   "id": "osm-bank-of-america",
+   "name": "Bank of America",
+   "type": "bank",
+   "lat": 1.2827367,
+   "lon": 103.8527303,
+   "x": -363.87,
+   "z": 250.25,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4726775780"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2025-11-04."
+  },
+  {
+   "id": "osm-bri",
+   "name": "BRI",
+   "type": "bank",
+   "lat": 1.28296,
+   "lon": 103.8527905,
+   "x": -357.17,
+   "z": 225.56,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4726775781"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-15."
+  },
+  {
+   "id": "osm-bnp-paribas-2",
+   "name": "BNP Paribas",
+   "type": "bank",
+   "lat": 1.2828306,
+   "lon": 103.8516279,
+   "x": -486.55,
+   "z": 239.87,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4726849426"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-05-24."
+  },
+  {
+   "id": "osm-uob",
+   "name": "UOB",
+   "type": "bank",
+   "lat": 1.2854454,
+   "lon": 103.8508774,
+   "x": -570.07,
+   "z": -49.25,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4869130651"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2025-12-23."
+  },
+  {
+   "id": "osm-uob-2",
+   "name": "UOB",
+   "type": "bank",
+   "lat": 1.2854354,
+   "lon": 103.8510736,
+   "x": -548.23,
+   "z": -48.14,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4869130652"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2025-12-23."
+  },
+  {
+   "id": "osm-uob-3",
+   "name": "UOB",
+   "type": "bank",
+   "unit": "#01-00/10",
+   "lat": 1.2846053,
+   "lon": 103.8511104,
+   "x": -544.14,
+   "z": 43.64,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/4869134404"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2025-12-23."
+  },
+  {
+   "id": "osm-christee",
+   "name": "Christee",
+   "type": "bar",
+   "lat": 1.2867081,
+   "lon": 103.8494756,
+   "x": -726.06,
+   "z": -188.86,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445080"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-02."
+  },
+  {
+   "id": "osm-shandong-restaurant",
+   "name": "Shandong Restaurant",
+   "type": "restaurant",
+   "lat": 1.2878895,
+   "lon": 103.8493079,
+   "x": -744.73,
+   "z": -319.49,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445081"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-chicken-beer-korean",
+   "name": "Chicken & beer Korean",
+   "type": "restaurant",
+   "lat": 1.2872746,
+   "lon": 103.8493012,
+   "x": -745.47,
+   "z": -251.5,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445082"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-14."
+  },
+  {
+   "id": "osm-lit",
+   "name": "Lit",
+   "type": "bar",
+   "lat": 1.2876965,
+   "lon": 103.8492914,
+   "x": -746.56,
+   "z": -298.15,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445084"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-13."
+  },
+  {
+   "id": "osm-singapore-seafood-restaurant",
+   "name": "Singapore Seafood Restaurant",
+   "type": "restaurant",
+   "lat": 1.2883601,
+   "lon": 103.8492465,
+   "x": -751.56,
+   "z": -371.52,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445086"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-07."
+  },
+  {
+   "id": "osm-izakaya-shindo",
+   "name": "Izakaya Shindo",
+   "type": "restaurant",
+   "lat": 1.2875604,
+   "lon": 103.8492867,
+   "x": -747.09,
+   "z": -283.1,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445087"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-14."
+  },
+  {
+   "id": "osm-marina-bay-seafood",
+   "name": "Marina Bay Seafood",
+   "type": "restaurant",
+   "lat": 1.2868058,
+   "lon": 103.8494341,
+   "x": -730.68,
+   "z": -199.66,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445088"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2017-12-28."
+  },
+  {
+   "id": "osm-7-eleven-bar",
+   "name": "7-Eleven Bar",
+   "type": "bar",
+   "lat": 1.2884067,
+   "lon": 103.8492395,
+   "x": -752.34,
+   "z": -376.67,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445089"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-02."
+  },
+  {
+   "id": "osm-ju95",
+   "name": "JU95",
+   "type": "restaurant",
+   "lat": 1.2865783,
+   "lon": 103.8495323,
+   "x": -719.75,
+   "z": -174.51,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445091"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-eat-sum-thing",
+   "name": "Eat Sum Thing",
+   "type": "restaurant",
+   "lat": 1.2877439,
+   "lon": 103.8492895,
+   "x": -746.77,
+   "z": -303.39,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445092"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-sultans-table",
+   "name": "Sultans Table",
+   "type": "restaurant",
+   "lat": 1.2869001,
+   "lon": 103.849396,
+   "x": -734.92,
+   "z": -210.09,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445096"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-club-bagawan",
+   "name": "Club Bagawan",
+   "type": "bar",
+   "lat": 1.2885014,
+   "lon": 103.849213,
+   "x": -755.29,
+   "z": -387.14,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445097"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2017-12-28."
+  },
+  {
+   "id": "osm-forum-restaurant",
+   "name": "Forum Restaurant",
+   "type": "restaurant",
+   "lat": 1.2866651,
+   "lon": 103.8494922,
+   "x": -724.22,
+   "z": -184.11,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445099"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-dumpukht-grill-curry",
+   "name": "Dumpukht Grill & Curry",
+   "type": "restaurant",
+   "lat": 1.2877925,
+   "lon": 103.8492854,
+   "x": -747.23,
+   "z": -308.76,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445100"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2017-12-28."
+  },
+  {
+   "id": "osm-gosso",
+   "name": "Gosso",
+   "type": "restaurant",
+   "lat": 1.2876453,
+   "lon": 103.8492854,
+   "x": -747.23,
+   "z": -292.49,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445103"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2020-11-30."
+  },
+  {
+   "id": "osm-tong-fu-ju",
+   "name": "Tong Fu Ju",
+   "type": "restaurant",
+   "lat": 1.2869937,
+   "lon": 103.8493716,
+   "x": -737.64,
+   "z": -220.44,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445104"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-curry-village",
+   "name": "Curry village",
+   "type": "restaurant",
+   "floor": "OSM level 0",
+   "lat": 1.2863425,
+   "lon": 103.8496934,
+   "x": -701.83,
+   "z": -148.44,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5308445106"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-altimate",
+   "name": "Altimate",
+   "type": "bar",
+   "lat": 1.2843819,
+   "lon": 103.8511294,
+   "x": -542.02,
+   "z": 68.34,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5350998121"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2020-12-30."
+  },
+  {
+   "id": "osm-7-eleven",
+   "name": "7-Eleven",
+   "type": "shop",
+   "lat": 1.2828542,
+   "lon": 103.850533,
+   "x": -608.39,
+   "z": 237.26,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5848402688"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-05-18."
+  },
+  {
+   "id": "osm-haakon",
+   "name": "Haakon",
+   "type": "cafe",
+   "lat": 1.2839577,
+   "lon": 103.8514078,
+   "x": -511.04,
+   "z": 115.24,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5855565487"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2018-08-25."
+  },
+  {
+   "id": "osm-the-salad-shop",
+   "name": "The Salad Shop",
+   "type": "cafe",
+   "floor": "OSM level 0",
+   "unit": "#01-20",
+   "lat": 1.2855373,
+   "lon": 103.8512376,
+   "x": -529.98,
+   "z": -59.41,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/5940415685"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-12-31."
+  },
+  {
+   "id": "osm-the-providore",
+   "name": "The Providore",
+   "type": "restaurant",
+   "floor": "OSM level 0",
+   "lat": 1.2834294,
+   "lon": 103.8514891,
+   "x": -501.99,
+   "z": 173.66,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6128398186"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-02-28."
+  },
+  {
+   "id": "osm-indian-bank",
+   "name": "Indian Bank",
+   "type": "bank",
+   "lat": 1.2833149,
+   "lon": 103.8511516,
+   "x": -539.55,
+   "z": 186.32,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6128475085"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2018-12-10."
+  },
+  {
+   "id": "osm-7-eleven-2",
+   "name": "7-Eleven",
+   "type": "shop",
+   "lat": 1.2841464,
+   "lon": 103.8525887,
+   "x": -379.62,
+   "z": 94.38,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6357905602"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-12-09."
+  },
+  {
+   "id": "osm-simply-wrapps",
+   "name": "Simply Wrapps",
+   "type": "restaurant",
+   "lat": 1.2839956,
+   "lon": 103.8523795,
+   "x": -402.91,
+   "z": 111.05,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6357905614"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-10-17."
+  },
+  {
+   "id": "osm-banh-mi-brothers",
+   "name": "Banh Mi Brothers",
+   "type": "restaurant",
+   "lat": 1.2840861,
+   "lon": 103.8523312,
+   "x": -408.28,
+   "z": 101.05,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6357905616"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-03-24."
+  },
+  {
+   "id": "osm-bengawan-solo",
+   "name": "Bengawan Solo",
+   "type": "shop",
+   "floor": "OSM level 1",
+   "lat": 1.2836404,
+   "lon": 103.851757,
+   "x": -472.18,
+   "z": 150.33,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6361799519"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-03-26."
+  },
+  {
+   "id": "osm-non-neng-ji",
+   "name": "Non Neng Ji",
+   "type": "restaurant",
+   "floor": "OSM level 0",
+   "lat": 1.2842755,
+   "lon": 103.8523812,
+   "x": -402.72,
+   "z": 80.11,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6361799520"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-20."
+  },
+  {
+   "id": "osm-headquarters",
+   "name": "Headquarters",
+   "type": "bar",
+   "lat": 1.2877263,
+   "lon": 103.8492017,
+   "x": -756.54,
+   "z": -301.44,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6417848685"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-04-20."
+  },
+  {
+   "id": "osm-starbucks",
+   "name": "Starbucks",
+   "type": "cafe",
+   "lat": 1.2829483,
+   "lon": 103.851908,
+   "x": -455.38,
+   "z": 226.85,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6773684632"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-16."
+  },
+  {
+   "id": "osm-starbucks-2",
+   "name": "Starbucks",
+   "type": "cafe",
+   "lat": 1.2844628,
+   "lon": 103.851882,
+   "x": -458.27,
+   "z": 59.4,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6773796073"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-starbucks-3",
+   "name": "Starbucks",
+   "type": "cafe",
+   "lat": 1.2832693,
+   "lon": 103.8507296,
+   "x": -586.51,
+   "z": 191.36,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6773806192"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2020-12-30."
+  },
+  {
+   "id": "osm-rolex",
+   "name": "Rolex",
+   "type": "shop",
+   "lat": 1.2843259,
+   "lon": 103.8510023,
+   "x": -556.17,
+   "z": 74.53,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6790303417"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2020-12-30."
+  },
+  {
+   "id": "osm-the-hour-glass",
+   "name": "The Hour Glass",
+   "type": "shop",
+   "lat": 1.2842375,
+   "lon": 103.8510724,
+   "x": -548.37,
+   "z": 84.31,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6790384300"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2020-12-30."
+  },
+  {
+   "id": "osm-din-tai-fung",
+   "name": "Din Tai Fung",
+   "type": "restaurant",
+   "floor": "OSM level 2",
+   "lat": 1.2835408,
+   "lon": 103.8506574,
+   "x": -594.55,
+   "z": 161.34,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6849091918"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2022-08-22."
+  },
+  {
+   "id": "osm-singapore-seafood-restaurant-2",
+   "name": "Singapore Seafood Restaurant",
+   "type": "restaurant",
+   "floor": "OSM level 0",
+   "lat": 1.2884575,
+   "lon": 103.849229,
+   "x": -753.51,
+   "z": -382.29,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6939018369"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-02."
+  },
+  {
+   "id": "osm-neko-no-niwa",
+   "name": "Neko no Niwa",
+   "type": "cafe",
+   "floor": "OSM level 1",
+   "lat": 1.2871626,
+   "lon": 103.8492719,
+   "x": -748.73,
+   "z": -239.11,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6939018370"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2019-11-02."
+  },
+  {
+   "id": "osm-7-eleven-3",
+   "name": "7-Eleven",
+   "type": "shop",
+   "lat": 1.2884012,
+   "lon": 103.8492155,
+   "x": -755.01,
+   "z": -376.06,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/6939018372"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-05-18."
+  },
+  {
+   "id": "osm-taki",
+   "name": "Taki",
+   "type": "restaurant",
+   "lat": 1.2842159,
+   "lon": 103.8526136,
+   "x": -376.85,
+   "z": 86.7,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9061516718"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-07-14."
+  },
+  {
+   "id": "osm-watsons",
+   "name": "Watsons",
+   "type": "shop",
+   "floor": "OSM level 0",
+   "lat": 1.2842405,
+   "lon": 103.8525292,
+   "x": -386.25,
+   "z": 83.98,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9061528617"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-12."
+  },
+  {
+   "id": "osm-young-studio",
+   "name": "Young Studio",
+   "type": "shop",
+   "floor": "OSM level 4",
+   "unit": "#04-01",
+   "lat": 1.2843072,
+   "lon": 103.8511428,
+   "x": -540.53,
+   "z": 76.6,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9446246413"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-09-10."
+  },
+  {
+   "id": "osm-taylor-adam",
+   "name": "Taylor Adam",
+   "type": "bar",
+   "lat": 1.2842356,
+   "lon": 103.8511698,
+   "x": -537.53,
+   "z": 84.52,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9754275117"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2022-05-19."
+  },
+  {
+   "id": "osm-old-chang-kee",
+   "name": "Old Chang Kee 老曾记",
+   "type": "fast_food",
+   "floor": "OSM level -1",
+   "lat": 1.2838438,
+   "lon": 103.8517197,
+   "x": -476.33,
+   "z": 127.84,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9977001857"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-11-05."
+  },
+  {
+   "id": "osm-tip-top",
+   "name": "Tip Top",
+   "type": "fast_food",
+   "floor": "OSM level -1",
+   "lat": 1.2842223,
+   "lon": 103.8512176,
+   "x": -532.21,
+   "z": 85.99,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9977001858"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2022-08-25."
+  },
+  {
+   "id": "osm-gong-cha",
+   "name": "Gong cha 貢茶",
+   "type": "cafe",
+   "floor": "OSM level -1",
+   "lat": 1.2842831,
+   "lon": 103.8511021,
+   "x": -545.06,
+   "z": 79.27,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/9977001859"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2022-08-25."
+  },
+  {
+   "id": "osm-old-tea-hut",
+   "name": "Old Tea Hut",
+   "type": "cafe",
+   "lat": 1.2844106,
+   "lon": 103.8512304,
+   "x": -530.78,
+   "z": 65.17,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/10052925642"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2022-09-26."
+  },
+  {
+   "id": "osm-starbucks-4",
+   "name": "Starbucks",
+   "type": "cafe",
+   "lat": 1.2835624,
+   "lon": 103.8504519,
+   "x": -617.42,
+   "z": 158.95,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/10777629421"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-11-03."
+  },
+  {
+   "id": "osm-est-1819-dine-by-the-quay",
+   "name": "Est. 1819 dine by the quay",
+   "type": "restaurant",
+   "lat": 1.2881365,
+   "lon": 103.8493159,
+   "x": -743.84,
+   "z": -346.8,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11135347446"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-cottage-kettle",
+   "name": "Cottage & Kettle",
+   "type": "restaurant",
+   "lat": 1.2867548,
+   "lon": 103.8494544,
+   "x": -728.42,
+   "z": -194.02,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11135394523"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-08-22."
+  },
+  {
+   "id": "osm-tanamera-coffee",
+   "name": "Tanamera Coffee",
+   "type": "cafe",
+   "floor": "OSM level 1",
+   "lat": 1.2842637,
+   "lon": 103.8521009,
+   "x": -433.91,
+   "z": 81.41,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11668402656"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-05-28."
+  },
+  {
+   "id": "osm-luckin-coffee",
+   "name": "Luckin Coffee",
+   "type": "cafe",
+   "floor": "OSM level 0",
+   "lat": 1.2848836,
+   "lon": 103.8505794,
+   "x": -603.23,
+   "z": 12.87,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11672821359"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-02-28."
+  },
+  {
+   "id": "osm-bliss-flower-boutique",
+   "name": "Bliss Flower Boutique",
+   "type": "shop",
+   "floor": "OSM level 0",
+   "lat": 1.28487,
+   "lon": 103.8506799,
+   "x": -592.04,
+   "z": 14.37,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11672821360"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-02-28."
+  },
+  {
+   "id": "osm-fyi",
+   "name": "FYI",
+   "type": "bar",
+   "floor": "OSM level 0",
+   "lat": 1.2859479,
+   "lon": 103.8491914,
+   "x": -757.69,
+   "z": -104.81,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11754949198"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-08."
+  },
+  {
+   "id": "osm-high-house",
+   "name": "High House",
+   "type": "bar",
+   "lat": 1.2848072,
+   "lon": 103.8512098,
+   "x": -533.07,
+   "z": 21.32,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11754949235"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-03-23."
+  },
+  {
+   "id": "osm-twg-tea",
+   "name": "TWG Tea",
+   "type": "shop",
+   "lat": 1.2835015,
+   "lon": 103.8507775,
+   "x": -581.18,
+   "z": 165.69,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192570"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-05-04."
+  },
+  {
+   "id": "osm-marks-spencer-food",
+   "name": "Marks & Spencer Food",
+   "type": "fast_food",
+   "floor": "OSM level 0",
+   "lat": 1.2838748,
+   "lon": 103.8511744,
+   "x": -537.01,
+   "z": 124.41,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192571"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-12."
+  },
+  {
+   "id": "osm-nes-tcm-spa",
+   "name": "NES TCM & Spa",
+   "type": "shop",
+   "lat": 1.2838631,
+   "lon": 103.8506763,
+   "x": -592.44,
+   "z": 125.7,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192669"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-13."
+  },
+  {
+   "id": "osm-tim-hortons",
+   "name": "Tim Hortons",
+   "type": "cafe",
+   "lat": 1.2838828,
+   "lon": 103.8510202,
+   "x": -554.17,
+   "z": 123.53,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192670"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-14."
+  },
+  {
+   "id": "osm-drips",
+   "name": "Drips",
+   "type": "shop",
+   "lat": 1.2839598,
+   "lon": 103.8511741,
+   "x": -537.05,
+   "z": 115.01,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192671"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-13."
+  },
+  {
+   "id": "osm-the-whiskey-distillery",
+   "name": "The Whiskey Distillery",
+   "type": "shop",
+   "floor": "OSM level 0",
+   "lat": 1.2840277,
+   "lon": 103.8511861,
+   "x": -535.71,
+   "z": 107.51,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192672"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-12."
+  },
+  {
+   "id": "osm-bacaha",
+   "name": "Bacaha",
+   "type": "shop",
+   "lat": 1.2835396,
+   "lon": 103.8508669,
+   "x": -571.23,
+   "z": 161.47,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813192969"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-13."
+  },
+  {
+   "id": "osm-ucc-bank",
+   "name": "UCC Bank",
+   "type": "bank",
+   "lat": 1.2835393,
+   "lon": 103.8511048,
+   "x": -544.76,
+   "z": 161.51,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813263135"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-13."
+  },
+  {
+   "id": "osm-dbs",
+   "name": "DBS",
+   "type": "bank",
+   "lat": 1.283854,
+   "lon": 103.8508417,
+   "x": -574.04,
+   "z": 126.71,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11813263136"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-04-13."
+  },
+  {
+   "id": "osm-omnivore",
+   "name": "Omnivore",
+   "type": "fast_food",
+   "floor": "OSM level 0",
+   "lat": 1.2842648,
+   "lon": 103.8522808,
+   "x": -413.89,
+   "z": 81.29,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11918907390"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-07-28."
+  },
+  {
+   "id": "osm-little-glass-stand",
+   "name": "Little Glass Stand",
+   "type": "cafe",
+   "floor": "OSM level 0",
+   "lat": 1.2842305,
+   "lon": 103.851847,
+   "x": -462.16,
+   "z": 85.08,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11918907392"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-cedele",
+   "name": "Cedele",
+   "type": "shop",
+   "floor": "OSM level 0",
+   "lat": 1.28427,
+   "lon": 103.8520287,
+   "x": -441.94,
+   "z": 80.71,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11918907393"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-6-oz",
+   "name": "6 Oz",
+   "type": "cafe",
+   "floor": "OSM level 0",
+   "lat": 1.2842747,
+   "lon": 103.8519631,
+   "x": -449.24,
+   "z": 80.19,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11918907394"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-echouse",
+   "name": "ECHouse",
+   "type": "shop",
+   "floor": "OSM level -1",
+   "lat": 1.2846922,
+   "lon": 103.851617,
+   "x": -487.76,
+   "z": 34.03,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11935018637"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-the-coffee-bean-tea-leaf",
+   "name": "The Coffee Bean & Tea Leaf",
+   "type": "cafe",
+   "floor": "OSM level 0",
+   "lat": 1.2842824,
+   "lon": 103.8518942,
+   "x": -456.91,
+   "z": 79.34,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11935018650"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-wine-connection",
+   "name": "Wine Connection",
+   "type": "bar",
+   "lat": 1.2839964,
+   "lon": 103.8525294,
+   "x": -386.22,
+   "z": 110.97,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11935120735"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-le-petit-croissant",
+   "name": "Le Petit Croissant",
+   "type": "shop",
+   "lat": 1.2840244,
+   "lon": 103.8526519,
+   "x": -372.59,
+   "z": 107.87,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/11935120739"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2024-05-26."
+  },
+  {
+   "id": "osm-7-eleven-4",
+   "name": "7-Eleven",
+   "type": "shop",
+   "lat": 1.285227,
+   "lon": 103.8524644,
+   "x": -393.46,
+   "z": -25.1,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/13684662328"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-05-04."
+  },
+  {
+   "id": "osm-mama-chin",
+   "name": "Mama Chin",
+   "type": "bar",
+   "lat": 1.2863387,
+   "lon": 103.8492804,
+   "x": -747.79,
+   "z": -148.02,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/14089314402"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-08-12."
+  },
+  {
+   "id": "osm-ju-shin-jung",
+   "name": "Ju Shin Jung",
+   "type": "restaurant",
+   "lat": 1.286066,
+   "lon": 103.8494356,
+   "x": -730.52,
+   "z": -117.87,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/14089315301"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-08-12."
+  },
+  {
+   "id": "osm-mr-coconut",
+   "name": "Mr. Coconut",
+   "type": "shop",
+   "floor": "OSM level -1",
+   "lat": 1.2842501,
+   "lon": 103.8511939,
+   "x": -534.84,
+   "z": 82.91,
+   "faces": "Raffles Place, Battery Road or Collyer Quay (street not determined)",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/node/14169049601"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2026-09-10."
+  },
+  {
+   "id": "osm-heisei-japanese-restaurant",
+   "name": "Heisei Japanese Restaurant",
+   "type": "restaurant",
+   "lat": 1.2859782,
+   "lon": 103.8495815,
+   "x": -714.28,
+   "z": -108.16,
+   "faces": "Boat Quay or Circular Road",
+   "visible": "directory",
+   "status": "unconfirmed",
+   "sources": [
+    "https://www.openstreetmap.org/way/172775272"
+   ],
+   "checkedHow": "OpenStreetMap only. Not checked against a directory or Google Maps. Do not sign it.",
+   "note": "OpenStreetMap entry last edited 2023-01-02."
+  }
+ ]
+}
