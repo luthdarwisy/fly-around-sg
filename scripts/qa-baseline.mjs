@@ -229,19 +229,21 @@ async function main() {
       timeout: 30_000,
     });
 
-    // Wait for engine ready AND Batch 2/3 suites mounted (so forge compiles beacon, glow, and rain shaders too)
+    // Wait for engine ready AND Batch 2/3/4 suites mounted (so forge compiles all extension shaders)
     await page.waitForFunction(
       () =>
         Boolean(window.__sg?.ready?.()) &&
         Boolean(window.__sgNav) &&
         Boolean(window.__sgWeather) &&
+        Boolean(window.__sgLife) &&
+        Boolean(window.__sgQuality) &&
         !document.getElementById('load') &&
         Boolean(document.querySelector('button.ask')),
       undefined,
       { timeout: 150_000 }
     );
     const isSwiftShader = await waitUntilMarinaBayRevealed(page, 120_000);
-    console.log('App live, navigation & atmosphere suites mounted, and all shaders compiled.');
+    console.log('App live, navigation/atmosphere/life/perf suites mounted, and all shaders compiled.');
 
     // Pause continuous SwiftShader rAF during DOM/UI interactions so compositor stays snappy
     if (isSwiftShader) {
@@ -388,7 +390,7 @@ async function main() {
       isSwiftShader
     );
 
-    // 6. Batch 3 check: Weather popover + Tropical Rain + Night Street-Lamp Glow
+    // 6. Batch 3 & 4 check: Weather popover, Tropical Rain, Pedestrians + Umbrellas, Quality Switcher
     await page.locator('[data-testid="weather-toggle"]').click();
     await page.waitForFunction(
       () => {
@@ -405,26 +407,64 @@ async function main() {
       throw new Error(`Expected 4 weather options, got ${weatherOpts}`);
     }
     await page.locator('[data-weather-opt="rain"]').click();
-    // Snap weather instantly for deterministic screenshot + assert active rain & glow points
-    const wxCheck = await page.evaluate(() => {
+    const wxLifeCheck = await page.evaluate(() => {
       window.__sgWeather?.set('rain', true);
+      window.__sgLife?.stepNow(0.016);
       return {
         state: window.__sgWeather?.get(),
         rainActive: window.__sgWeather?.rainActive(),
         glowCount: window.__sgWeather?.glowCount() ?? 0,
+        pedestrianCount: window.__sgLife?.pedestrianCount() ?? 0,
+        umbrellasActive: window.__sgLife?.umbrellasActive() ?? false,
       };
     });
-    if (!wxCheck.rainActive || wxCheck.glowCount <= 0) {
-      throw new Error(`Batch 3 atmosphere check failed: ${JSON.stringify(wxCheck)}`);
+    if (
+      !wxLifeCheck.rainActive ||
+      wxLifeCheck.glowCount <= 0 ||
+      wxLifeCheck.pedestrianCount <= 0 ||
+      !wxLifeCheck.umbrellasActive
+    ) {
+      throw new Error(`Batch 3/4 atmosphere+life check failed: ${JSON.stringify(wxLifeCheck)}`);
     }
-    console.log(`Atmosphere verified: rainActive=${wxCheck.rainActive}, glowPoints=${wxCheck.glowCount}`);
+    console.log(
+      `Atmosphere & Life verified: rain=${wxLifeCheck.rainActive}, glowPoints=${wxLifeCheck.glowCount}, pedestrians=${wxLifeCheck.pedestrianCount}, umbrellas=${wxLifeCheck.umbrellasActive}`
+    );
 
+    // Street-level Marina Bay Waterfront Promenade shot with walking pedestrians + colorful umbrellas in Rain
+    await page.evaluate(() => {
+      window.__sg?.game?.cam?.position.set(248, 4.2, 118);
+      window.__sg?.shot({ pos: [248, 4.2, 118], look: [285, 2.8, 42], tod: 17.2 });
+      window.__sgLife?.stepNow(0.016);
+      window.__sgLife?.stepNow(0.25);
+    });
     await renderShot(
       page,
-      'batch3-rain',
-      { pos: [-219, 4, -2], look: [520, 90, 150], tod: 17.2 },
+      'batch4-pedestrians-rain',
+      { pos: [248, 4.2, 118], look: [285, 2.8, 42], tod: 17.2 },
       isSwiftShader
     );
+
+    // Verify Quality Switcher UI (Auto / High / Balanced / Lite)
+    await page.locator('[data-testid="quality-toggle"]').click();
+    await page.waitForFunction(
+      () => {
+        const pop = document.querySelector('[data-testid="quality-popover"]');
+        return Boolean(pop && !pop.hidden);
+      },
+      undefined,
+      { timeout: 10_000 }
+    );
+    const qOpts = await page.evaluate(
+      () => document.querySelectorAll('[data-quality-opt]').length
+    );
+    if (qOpts !== 4) throw new Error(`Expected 4 quality tiers, got ${qOpts}`);
+    await page.locator('[data-quality-opt="lite"]').click();
+    const liteState = await page.evaluate(() => window.__sgQuality?.get());
+    if (liteState?.tier !== 'lite' || liteState?.pedestrianCap !== 65) {
+      throw new Error(`Lite quality tier did not apply: ${JSON.stringify(liteState)}`);
+    }
+    await page.evaluate(() => window.__sgQuality?.set('auto'));
+    console.log(`Quality Switcher verified: ${qOpts} tiers (Lite cap=${liteState.pedestrianCap}, restored Auto).`);
 
     // Clear rain and capture aerial night view showcasing Night Street-Lamp Glow across Singapore avenues
     await page.evaluate(() => window.__sgWeather?.set('clear', true));

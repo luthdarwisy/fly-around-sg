@@ -42,10 +42,15 @@ export interface SgLandmarkMeta {
   blurb?: string;
 }
 
+export interface SgRouteMeta {
+  name: string;
+  pts: Array<[number, number]>;
+}
+
 export interface SgAreaSummary {
   id: string;
   name: string;
-  routes?: unknown[];
+  routes?: SgRouteMeta[];
   shots?: unknown[];
   landmarks?: SgLandmarkMeta[];
 }
@@ -58,6 +63,14 @@ export interface SgTileRecord {
   block?: {
     lights?: Float32Array;
   };
+}
+
+export interface SgTrafficLane {
+  p: Float32Array;
+  n: number;
+  len: number;
+  key: string;
+  f?: Float32Array;
 }
 
 export interface SgEnvUniforms {
@@ -78,6 +91,13 @@ export interface SgGameInstance {
   r: THREE.WebGLRenderer;
   canvas: HTMLCanvasElement;
   going: boolean;
+  dpr: number;
+  fixed: boolean;
+  quality: 'smooth' | 'cinematic' | string;
+  shot: SgShotConfig | null;
+  frames: number[];
+  size: () => void;
+  setQuality: (mode: 'smooth' | 'cinematic') => void;
   fly: {
     on: boolean;
     pos: THREE.Vector3;
@@ -91,12 +111,22 @@ export interface SgGameInstance {
     pitch: number;
     heading: number;
     speed: number;
+    update: (dt: number) => void;
   };
   region: {
     height: (x: number, z: number) => number;
+    world?: {
+      groundAt?: (x: number, z: number) => number | null;
+    };
     fromLatLon: (lat: number, lon: number) => [number, number];
     toLatLon: (x: number, z: number) => [number, number];
     tiles: Map<string, SgTileRecord>;
+    traffic?: {
+      all: SgTrafficLane[];
+    };
+    radius?: number;
+    nearR?: number;
+    sharpR?: number;
     idle: boolean;
   };
   env: {
@@ -105,6 +135,7 @@ export interface SgGameInstance {
     night: number;
     exposure: number;
     exposed: number;
+    every: number;
     sunI: number;
     hemiI: number;
     envI: number;
@@ -112,6 +143,7 @@ export interface SgGameInstance {
     hemi: THREE.HemisphereLight;
     stars: THREE.Points;
     u: SgEnvUniforms;
+    shadows: (size: number) => void;
     apply: (rebuildEnv?: boolean) => void;
     update: (dt: number, cam: THREE.Camera) => void;
     forge?: {

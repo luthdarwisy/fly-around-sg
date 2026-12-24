@@ -1,6 +1,8 @@
 import { mountAtmosphereSuite } from './atmosphere';
 import { installResilience } from './bootstrap/resilience';
+import { mountLifeSuite } from './life';
 import { mountNavigationSuite } from './nav';
+import { mountPerfSuite } from './perf';
 import type { SgDebugApi } from './types/sg';
 
 const MIRRORED_ENGINE_ENTRY = '/assets/index-Deh_cC_m.js';
@@ -49,6 +51,8 @@ void waitForSgReady()
   .then(async (sg) => {
     await mountNavigationSuite(sg);
     await mountAtmosphereSuite(sg);
+    const crowd = await mountLifeSuite(sg);
+    mountPerfSuite(sg, crowd);
   })
   .catch((err) => {
     console.warn('Extension suites could not start:', err);
