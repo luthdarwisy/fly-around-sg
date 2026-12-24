@@ -1,3 +1,4 @@
+import { notifyPopoverOpen, onOtherPopoverOpen } from '../lib/popover';
 import type { PedestrianController } from '../life/pedestrians';
 import type { SgDebugApi } from '../types/sg';
 import {
@@ -84,9 +85,12 @@ function mountQualityPill(quality: ReturnType<typeof createQualityController>): 
   });
 
   const setOpen = (open: boolean) => {
+    if (open) notifyPopoverOpen('quality');
     popover.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
   };
+
+  onOtherPopoverOpen('quality', () => setOpen(false));
 
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();

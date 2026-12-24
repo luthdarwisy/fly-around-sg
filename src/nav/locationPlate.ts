@@ -51,7 +51,7 @@ export function createLocationPlate(
   searchBtn.type = 'button';
   searchBtn.className = 'sg-pill-btn';
   searchBtn.dataset.testid = 'open-search';
-  searchBtn.innerHTML = 'Search 365 places <kbd>/</kbd>';
+  searchBtn.innerHTML = `Search ${places.length} places <kbd>/</kbd>`;
   searchBtn.addEventListener('click', () => store.setSearchOpen(true));
 
   const mapBtn = document.createElement('button');

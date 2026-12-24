@@ -26,7 +26,9 @@ export async function mountLifeSuite(sg: SgDebugApi): Promise<PedestrianControll
   const tick = (now: number) => {
     const dt = Math.min(0.08, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
-    crowd.update(dt, getRainAmount());
+    if (!document.hidden) {
+      crowd.update(dt, getRainAmount());
+    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

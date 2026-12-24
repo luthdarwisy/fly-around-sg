@@ -59,7 +59,8 @@ export function createFullMap(
   const searchInput = document.createElement('input');
   searchInput.type = 'search';
   searchInput.className = 'sg-fullmap-search';
-  searchInput.placeholder = 'Filter 365 places…';
+  searchInput.placeholder = `Filter ${places.length} places…`;
+  searchInput.setAttribute('aria-label', 'Filter Singapore places on map');
   searchInput.autocomplete = 'off';
 
   const filterWrap = document.createElement('div');
@@ -106,10 +107,30 @@ export function createFullMap(
   canvas.dataset.testid = 'fullmap-canvas';
   const ctx = canvas.getContext('2d');
 
+  // Floating map zoom controls (essential for mobile/tablet & quick keyboardless zoom)
+  const zoomWrap = document.createElement('div');
+  zoomWrap.className = 'sg-map-zoom';
+  const zoomInBtn = document.createElement('button');
+  zoomInBtn.type = 'button';
+  zoomInBtn.className = 'sg-act-btn';
+  zoomInBtn.textContent = '+';
+  zoomInBtn.setAttribute('aria-label', 'Zoom in map');
+  const zoomOutBtn = document.createElement('button');
+  zoomOutBtn.type = 'button';
+  zoomOutBtn.className = 'sg-act-btn';
+  zoomOutBtn.textContent = '−';
+  zoomOutBtn.setAttribute('aria-label', 'Zoom out map');
+  const zoomFitBtn = document.createElement('button');
+  zoomFitBtn.type = 'button';
+  zoomFitBtn.className = 'sg-act-btn';
+  zoomFitBtn.textContent = 'Fit';
+  zoomFitBtn.setAttribute('aria-label', 'Fit entire island');
+  zoomWrap.append(zoomInBtn, zoomOutBtn, zoomFitBtn);
+
   const help = document.createElement('div');
   help.className = 'sg-map-help';
   help.textContent =
-    'Click any spot to Set Waypoint or Teleport · Right-click to drop Waypoint · Drag to pan · Scroll to zoom';
+    'Click any spot to Set Waypoint or Teleport · Right-click to drop Waypoint · Drag to pan · Scroll/Pinch to zoom';
 
   // Floating selection card
   const card = document.createElement('div');
@@ -131,6 +152,7 @@ export function createFullMap(
   cardDismiss.type = 'button';
   cardDismiss.className = 'sg-act-btn';
   cardDismiss.textContent = '×';
+  cardDismiss.setAttribute('aria-label', 'Dismiss selected location');
   cardDismiss.addEventListener('click', () => {
     selected = null;
     card.hidden = true;
@@ -173,7 +195,7 @@ export function createFullMap(
   cardActions.append(setWpBtn, walkBtn, flyBtn, clearWpBtn);
   card.append(cardHead, cardActions);
 
-  stage.append(canvas, help, card);
+  stage.append(canvas, zoomWrap, help, card);
   overlay.append(bar, stage);
   root.append(overlay);
 
@@ -298,16 +320,59 @@ export function createFullMap(
     actions.onTeleportFly(x, z, name);
   });
 
-  // Pan & Click interaction
+  // Pan, Two-Finger Pinch Zoom & Click interaction
+  const activePointers = new Map<number, { x: number; y: number }>();
   let dragging = false;
+  let pinching = false;
   let moved = false;
   let startX = 0;
   let startY = 0;
   let startViewX = 0;
   let startViewZ = 0;
+  let pinchStartDist = 0;
+  let pinchStartPxPerM = 0;
+
+  const zoomAt = (sx: number, sy: number, factor: number) => {
+    const [wxBefore, wzBefore] = screenToWorld(sx, sy);
+    pxPerM = Math.min(0.65, Math.max(0.012, pxPerM * factor));
+    const [wxAfter, wzAfter] = screenToWorld(sx, sy);
+    viewX += wxBefore - wxAfter;
+    viewZ += wzBefore - wzAfter;
+    draw();
+  };
+
+  zoomInBtn.addEventListener('click', () => {
+    const w = stage.clientWidth || window.innerWidth;
+    const h = stage.clientHeight || window.innerHeight - 60;
+    zoomAt(w * 0.5, h * 0.5, 1.45);
+  });
+
+  zoomOutBtn.addEventListener('click', () => {
+    const w = stage.clientWidth || window.innerWidth;
+    const h = stage.clientHeight || window.innerHeight - 60;
+    zoomAt(w * 0.5, h * 0.5, 1 / 1.45);
+  });
+
+  zoomFitBtn.addEventListener('click', () => {
+    fitIsland();
+    draw();
+  });
 
   canvas.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.setPointerCapture(e.pointerId);
+
+    if (activePointers.size === 2) {
+      const pts = [...activePointers.values()];
+      pinchStartDist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      pinchStartPxPerM = pxPerM;
+      pinching = true;
+      dragging = false;
+      moved = true;
+      return;
+    }
+
     dragging = true;
     moved = false;
     startX = e.clientX;
@@ -315,13 +380,29 @@ export function createFullMap(
     startViewX = viewX;
     startViewZ = viewZ;
     stage.classList.add('dragging');
-    canvas.setPointerCapture(e.pointerId);
   });
 
   canvas.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
     const sx = e.clientX - rect.left;
     const sy = e.clientY - rect.top;
+
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (pinching && activePointers.size >= 2) {
+      const pts = [...activePointers.values()];
+      const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const midSx = (pts[0].x + pts[1].x) * 0.5 - rect.left;
+      const midSy = (pts[0].y + pts[1].y) * 0.5 - rect.top;
+      const targetPx = Math.min(0.65, Math.max(0.012, pinchStartPxPerM * (dist / pinchStartDist)));
+      const factor = targetPx / pxPerM;
+      if (Number.isFinite(factor) && factor > 0) {
+        zoomAt(midSx, midSy, factor);
+      }
+      return;
+    }
 
     if (dragging) {
       const dx = e.clientX - startX;
@@ -341,7 +422,11 @@ export function createFullMap(
     }
   });
 
-  canvas.addEventListener('pointerup', (e) => {
+  const releasePointer = (e: PointerEvent) => {
+    activePointers.delete(e.pointerId);
+    if (pinching && activePointers.size < 2) {
+      pinching = false;
+    }
     if (!dragging) return;
     dragging = false;
     stage.classList.remove('dragging');
@@ -349,7 +434,10 @@ export function createFullMap(
       const rect = canvas.getBoundingClientRect();
       selectPoint(e.clientX - rect.left, e.clientY - rect.top);
     }
-  });
+  };
+
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
 
   // GTA-style right-click anywhere to drop waypoint instantly
   canvas.addEventListener('contextmenu', (e) => {
@@ -378,18 +466,18 @@ export function createFullMap(
     (e) => {
       e.preventDefault();
       const rect = canvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
-      const [wxBefore, wzBefore] = screenToWorld(sx, sy);
-      const factor = Math.exp(-e.deltaY * 0.0014);
-      pxPerM = Math.min(0.65, Math.max(0.012, pxPerM * factor));
-      const [wxAfter, wzAfter] = screenToWorld(sx, sy);
-      viewX += wxBefore - wxAfter;
-      viewZ += wzBefore - wzAfter;
-      draw();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * 0.0014));
     },
     { passive: false }
   );
+
+  const focusPlaceOnMap = (place: PlaceRecord) => {
+    viewX = place.x;
+    viewZ = place.z;
+    pxPerM = Math.max(pxPerM, 0.14);
+    const [sx, sy] = worldToScreen(place.x, place.z);
+    selectPoint(sx, sy);
+  };
 
   searchInput.addEventListener('input', () => {
     const list = visiblePlaces();
@@ -399,6 +487,16 @@ export function createFullMap(
       pxPerM = Math.max(pxPerM, 0.12);
     }
     draw();
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const list = visiblePlaces();
+      if (list.length > 0) {
+        e.preventDefault();
+        focusPlaceOnMap(list[0]);
+      }
+    }
   });
 
   const draw = () => {

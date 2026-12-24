@@ -66,7 +66,7 @@ export function createSearchPalette(
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sg-filter-chip';
-    btn.textContent = f.label;
+    btn.textContent = f.id === 'all' ? `All (${places.length})` : f.label;
     btn.setAttribute('aria-pressed', String(f.id === activeFilter));
     btn.addEventListener('click', () => {
       activeFilter = f.id;

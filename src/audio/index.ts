@@ -1,3 +1,4 @@
+import { notifyPopoverOpen, onOtherPopoverOpen } from '../lib/popover';
 import type { SgDebugApi } from '../types/sg';
 import {
   createSingaporeSoundscape,
@@ -33,7 +34,9 @@ export function mountAudioSuite(sg: SgDebugApi): SoundscapeController {
     if (disposed) return;
     const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
-    soundscape.update(dt);
+    if (!document.hidden) {
+      soundscape.update(dt);
+    }
     rafId = requestAnimationFrame(tick);
   };
   rafId = requestAnimationFrame(tick);
@@ -109,9 +112,12 @@ function mountAudioPill(soundscape: SoundscapeController): void {
   popover.append(headerRow, volWrap, note);
 
   const setOpen = (open: boolean) => {
+    if (open) notifyPopoverOpen('audio');
     popover.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
   };
+
+  onOtherPopoverOpen('audio', () => setOpen(false));
 
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();

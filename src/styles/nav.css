@@ -571,6 +571,26 @@
   display: block;
 }
 
+.sg-map-zoom {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+}
+
+.sg-map-zoom .sg-act-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  background: rgba(11, 20, 27, 0.84);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
 .sg-map-help {
   position: absolute;
   left: 16px;

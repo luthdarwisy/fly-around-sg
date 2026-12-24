@@ -3,6 +3,7 @@ import {
   ISLAND_BASE_MAP_URL,
   loadIslandCatalog,
 } from '../data/places';
+import { closeAllPopovers } from '../lib/popover';
 import type { SgDebugApi } from '../types/sg';
 import { createWaypointBeacon } from './beacon';
 import { createFullMap } from './fullMap';
@@ -44,6 +45,13 @@ export async function mountNavigationSuite(sg: SgDebugApi): Promise<void> {
   root.className = 'sg-nav-root';
   document.body.append(root);
 
+  // Close HUD popovers whenever Search or Full Map opens
+  store.subscribe((snap) => {
+    if (snap.searchOpen || snap.mapOpen) {
+      closeAllPopovers();
+    }
+  });
+
   // Load offline Singapore top-down base map once (shared by Mini-Map + Full Map)
   const mapImage = new Image();
   mapImage.decoding = 'async';
@@ -54,14 +62,15 @@ export async function mountNavigationSuite(sg: SgDebugApi): Promise<void> {
 
   const beacon = await createWaypointBeacon(sg, store);
 
+  // Pre-allocated vector reused every frame (zero per-frame GC churn)
+  const tmpDir = new T.Vector3();
   const getPlayerPose = () => {
     const g = sg.game;
     const flying = Boolean(g.fly?.on);
     const src = flying ? g.fly.pos : g.player.pos;
-    const dir = new T.Vector3();
-    g.cam.getWorldDirection(dir);
+    g.cam.getWorldDirection(tmpDir);
     // +X = East, -Z = North => atan2(dx, -dz) gives clockwise bearing from North (0 = N, PI/2 = E)
-    const bearing = Math.atan2(dir.x, -dir.z);
+    const bearing = Math.atan2(tmpDir.x, -tmpDir.z);
     return {
       x: src.x,
       y: src.y,
@@ -75,10 +84,29 @@ export async function mountNavigationSuite(sg: SgDebugApi): Promise<void> {
   const teleportTo = async (x: number, z: number, label: string, flyAlt = 0) => {
     if (teleportBusy) return;
     teleportBusy = true;
-    store.showToast(flyAlt > 0 ? `Flying to ${label}…` : `Teleporting to ${label}…`, 2200);
+    let targetAlt = flyAlt;
+
+    // Smart over-water protection: if user taps "Teleport (Walk)" over water, arrive in low Fly mode
+    if (targetAlt === 0 && sg.game?.region) {
+      const terrainY = sg.game.region.height(x, z);
+      const deckY = sg.game.region.world?.groundAt?.(x, z);
+      const surfaceY = Math.max(terrainY, typeof deckY === 'number' && Number.isFinite(deckY) ? deckY : -999);
+      if (surfaceY < 0.35) {
+        targetAlt = 45;
+      }
+    }
+
+    store.showToast(
+      targetAlt > 0 && flyAlt === 0
+        ? `Over water near ${label} — arriving in Fly mode`
+        : targetAlt > 0
+          ? `Flying to ${label}…`
+          : `Teleporting to ${label}…`,
+      2400
+    );
     try {
       const pose = getPlayerPose();
-      await sg.go(x, z, pose.bearing, flyAlt);
+      await sg.go(x, z, pose.bearing, targetAlt);
     } finally {
       teleportBusy = false;
     }
@@ -198,13 +226,13 @@ export async function mountNavigationSuite(sg: SgDebugApi): Promise<void> {
     true
   );
 
-  // Sync HUD + 3D Sky Beacon every animation frame
+  // Sync HUD + 3D Sky Beacon every animation frame (pauses when tab is hidden)
   let lastT = performance.now();
   const tick = (now: number) => {
     const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
 
-    if (sg.game?.region) {
+    if (!document.hidden && sg.game?.region) {
       const pose = getPlayerPose();
       const groundY = sg.game.region.height(pose.x, pose.z);
       beacon.update(dt, sg.game.cam.position);

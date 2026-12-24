@@ -3,18 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Fly Around SG</title>
+    <title>Fly Around SG — Whole-Island 3D Singapore Explorer</title>
     <meta
       name="description"
-      content="Walk or fly around all of Singapore in 3D, in your browser, at the real time of day."
+      content="Walk or fly around all of Singapore in 3D, in your browser, at the real time of day with GTA-style radar, 369 searchable places, tropical weather, and skyline landmarks."
     />
-    <meta property="og:title" content="Fly Around SG" />
+    <meta name="theme-color" content="#0b1620" />
+    <link rel="canonical" href="https://fly-around-sg.vercel.app/" />
+    <meta property="og:title" content="Fly Around SG — Whole-Island 3D Singapore Explorer" />
     <meta
       property="og:description"
       content="Walk or fly around all of Singapore in 3D, in your browser, at the real time of day."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/share.jpg" />
+    <meta property="og:url" content="https://fly-around-sg.vercel.app/" />
+    <meta property="og:image" content="https://fly-around-sg.vercel.app/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
@@ -33,6 +36,17 @@
       #still.gone {
         opacity: 0;
       }
+      .sg-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
     </style>
     <link rel="stylesheet" href="/assets/index-DTj1a631.css" />
     <link rel="preload" as="fetch" crossorigin="" href="/assets/downtown-CvEu2Lke.json" />
@@ -42,48 +56,9 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <canvas id="view" aria-label="3D view of Singapore"></canvas>
-    <script>
-      /* Show the opening still for the nearest hour while the live 3D view builds. */
-      (() => {
-        const q = new URLSearchParams(location.search);
-        if (
-          /wait|soft/.test(q.get('open')) ||
-          ['at', 'place', 'area', 'fly', 'noareas'].some((k) => q.has(k))
-        ) {
-          return;
-        }
-        const H = [0, 6.6, 6.9, 7.2, 7.7, 8.5, 10, 12, 14, 16, 17.5, 18.3, 18.8, 19.1, 19.35, 19.7, 21];
-        const N = {
-          dawn: 7,
-          morning: 9,
-          midday: 12.5,
-          afternoon: 17,
-          sunset: 18.8,
-          dusk: 19.3,
-          night: 21,
-          late: 3,
-        };
-        const t = q.get('time') || q.get('tod');
-        const h = t ? (N[t.toLowerCase()] ?? +t) : ((Date.now() / 36e5 + 8) % 24);
-        if (!(h >= 0 && h <= 24)) return;
-        const d = (x) => Math.min(Math.abs(x - h), 24 - Math.abs(x - h));
-        const n = H.reduce((a, b) => (d(b) < d(a) ? b : a));
-        const i = new Image();
-        i.id = 'still';
-        i.alt = 'Marina Bay';
-        i.fetchPriority = 'high';
-        i.src = `/open/${innerWidth < innerHeight ? 'tall' : 'wide'}-${n}.webp`;
-        i.decode().then(
-          () => {
-            if (!document.getElementById('load')) return;
-            document.getElementById('view').after(i);
-            requestAnimationFrame(() => performance.mark('still'));
-          },
-          () => {}
-        );
-      })();
-    </script>
+    <h1 class="sg-sr-only">Fly Around SG — Whole-Island 3D Singapore Explorer</h1>
+    <canvas id="view" aria-label="Interactive 3D view of Singapore"></canvas>
+    <script src="/opening-still.js"></script>
     <div id="ui"></div>
     <p id="load" role="status">
       Loading Singapore<i></i><small>Map © OpenStreetMap contributors</small>

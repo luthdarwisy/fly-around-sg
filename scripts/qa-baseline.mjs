@@ -505,12 +505,14 @@ async function main() {
       isSwiftShader
     );
 
-    // Soundscape pill & API check
+    // Soundscape pill, popover exclusivity & API check
+    await page.locator('[data-testid="weather-toggle"]').click();
     await page.locator('[data-testid="audio-toggle"]').click();
     await page.waitForFunction(
       () => {
-        const pop = document.querySelector('[data-testid="audio-popover"]');
-        return Boolean(pop && !pop.hidden);
+        const audioPop = document.querySelector('[data-testid="audio-popover"]');
+        const weatherPop = document.querySelector('[data-testid="weather-popover"]');
+        return Boolean(audioPop && !audioPop.hidden && weatherPop && weatherPop.hidden);
       },
       undefined,
       { timeout: 10_000 }
@@ -595,9 +597,9 @@ async function main() {
     await page.setViewportSize({ width: 1280, height: 800 });
 
     // 9. Preservation check: Fly toggle (F) on solid Marina Bay Promenade land
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       window.__sg?.shot(null);
-      window.__sg?.teleport(248, 118);
+      await window.__sg?.go(248, 118, 0, 0);
       window.__sg?.game?.frame(0.016);
     });
     await page.keyboard.press('KeyF');

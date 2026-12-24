@@ -1,3 +1,4 @@
+import { notifyPopoverOpen, onOtherPopoverOpen } from '../lib/popover';
 import type { SgDebugApi } from '../types/sg';
 import { createNightGlowLayer } from './nightGlow';
 import { createRainSystem } from './rain';
@@ -46,12 +47,14 @@ export async function mountAtmosphereSuite(sg: SgDebugApi): Promise<void> {
     const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
 
-    const prof = weather.update(dt);
-    const camPos = sg.game.cam.position;
-    const night = sg.game.env?.night ?? 0;
+    if (!document.hidden) {
+      const prof = weather.update(dt);
+      const camPos = sg.game.cam.position;
+      const night = sg.game.env?.night ?? 0;
 
-    rain.update(dt, prof.rain, camPos, night);
-    glow.update(prof.rain);
+      rain.update(dt, prof.rain, camPos, night);
+      glow.update(prof.rain);
+    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -112,9 +115,12 @@ function mountWeatherPill(weather: Awaited<ReturnType<typeof createWeatherContro
   });
 
   const setOpen = (open: boolean) => {
+    if (open) notifyPopoverOpen('weather');
     popover.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
   };
+
+  onOtherPopoverOpen('weather', () => setOpen(false));
 
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();

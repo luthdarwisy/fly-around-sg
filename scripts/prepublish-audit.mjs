@@ -29,10 +29,30 @@ function walk(dir, out = []) {
   return out;
 }
 
-// 1. Required context files
-for (const reqFile of ['AGENTS.md', 'project_context.md', 'vercel.json', 'index.html', 'package.json']) {
+// 1. Required context & SEO files
+for (const reqFile of [
+  'AGENTS.md',
+  'project_context.md',
+  'vercel.json',
+  'index.html',
+  'package.json',
+  'public/robots.txt',
+  'public/sitemap.xml',
+  'public/opening-still.js',
+]) {
   if (!fs.existsSync(path.join(ROOT, reqFile))) {
-    errors.push(`Missing required root file: ${reqFile}`);
+    errors.push(`Missing required root/SEO file: ${reqFile}`);
+  }
+}
+
+// 1b. Enforce zero inline <script> blocks in index.html (strict CSP script-src 'self')
+if (fs.existsSync(path.join(ROOT, 'index.html'))) {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const scriptTags = [...html.matchAll(/<script\b([^>]*)>/gi)];
+  for (const tag of scriptTags) {
+    if (!/\bsrc\s*=/.test(tag[1]) && !/type\s*=\s*["']application\/ld\+json["']/i.test(tag[1])) {
+      errors.push('index.html contains an inline <script> without src= (violates strict CSP script-src self)');
+    }
   }
 }
 
